@@ -8,6 +8,7 @@ import ArticleRenderer from './ArticleRenderer';
 import CodeBlock from './CodeBlock';
 import { generateNavigation, NavigationItem } from '@/lib/navigation';
 import { searchArticles, SearchResult } from '@/lib/searchUtils';
+import { CategoryLandingPage, categoryLandingPages } from '@/lib/categoryLandingPages';
 import Link from 'next/link';
 
 interface PubWebsiteProps {
@@ -43,6 +44,7 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
     const [loading, setLoading] = useState(false);
     const [navigation, setNavigation] = useState<NavigationItem[]>([]);
     const [navigationLoading, setNavigationLoading] = useState(true);
+    const [showCategoryLanding, setShowCategoryLanding] = useState(false);
 
     const toggleTheme = () => {
         const newMode = !darkMode;
@@ -62,13 +64,23 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
     // Load article when section changes
     useEffect(() => {
         if (activeSection !== 'home') {
-            // If we're on initial render and have initialArticle, don't reload
-            if (initialArticle && activeSection === initialSection) {
-                // Article is already set in state from initialArticle
+            // Check if this is a category landing page
+            const isCategoryLanding = categoryLandingPages.hasOwnProperty(activeSection);
+            
+            if (isCategoryLanding) {
+                setShowCategoryLanding(true);
+                setCurrentArticle(null);
             } else {
-                loadArticleContent(activeSection);
+                setShowCategoryLanding(false);
+                // If we're on initial render and have initialArticle, don't reload
+                if (initialArticle && activeSection === initialSection) {
+                    // Article is already set in state from initialArticle
+                } else {
+                    loadArticleContent(activeSection);
+                }
             }
         } else {
+            setShowCategoryLanding(false);
             setCurrentArticle(null);
         }
         // Hide search results when changing sections
@@ -400,6 +412,18 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
     const renderContent = () => {
         if (activeSection === 'home') {
             return renderHome();
+        }
+
+        // Show category landing page if applicable
+        if (showCategoryLanding) {
+            return (
+                <CategoryLandingPage
+                    categoryId={activeSection}
+                    currentTheme={currentTheme}
+                    onArticleSelect={(articleId) => setActiveSection(articleId)}
+                    isMobile={isMobile}
+                />
+            );
         }
 
         if (loading) {
