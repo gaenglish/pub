@@ -243,9 +243,13 @@ npm test
 
 ### Custom Markdown Processing
 
-Extend `components/ArticleRenderer.tsx` to add:
+The project includes:
 
-- **Syntax highlighting** for more languages
+- **Syntax highlighting** for code blocks with support for 25+ programming languages
+- **Interactive code blocks** with copy functionality
+
+You can extend `components/ArticleRenderer.tsx` to add:
+
 - **Math equations** with KaTeX
 - **Diagrams** with Mermaid
 - **Interactive components** embedded in markdown
@@ -275,6 +279,7 @@ Add API routes for:
 - [ ] Optimize images and assets
 - [ ] Set up monitoring
 - [ ] Configure backups
+- [x] Implement syntax highlighting for code blocks
 
 ## 📚 Resources
 
@@ -282,6 +287,7 @@ Add API routes for:
 - **React Markdown**: https://github.com/remarkjs/react-markdown
 - **Lucide Icons**: https://lucide.dev/
 - **Gray Matter**: https://github.com/jonschlinkert/gray-matter
+- **React Syntax Highlighter**: https://github.com/react-syntax-highlighter/react-syntax-highlighter
 
 ## 🤝 Contributing
 

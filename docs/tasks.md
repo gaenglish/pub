@@ -21,6 +21,7 @@ This document contains a comprehensive list of actionable improvement tasks for 
 [ ] Add proper loading states and skeleton loaders for content
 [ ] Improve accessibility (ARIA attributes, keyboard navigation, focus management)
 [ ] Add proper prop validation and default props
+[x] Add syntax highlighting for code blocks
 
 ## Content Management
 

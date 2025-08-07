@@ -3,13 +3,19 @@
 
 import React, { useState } from 'react';
 import { Play, Copy, Check } from 'lucide-react';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { 
+  vscDarkPlus, 
+  vs 
+} from 'react-syntax-highlighter/dist/cjs/styles/prism';
+import { ThemeType, themes } from './theme/ThemeContext';
 
 interface CodeBlockProps {
   children: string;
   language?: string;
   runnable?: boolean;
   id: string;
-  currentTheme: any;
+  currentTheme: ThemeType;
 }
 
 const CodeBlock: React.FC<CodeBlockProps> = ({
@@ -48,6 +54,28 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
       css: '#1572b6',
       jsx: '#61dafb',
       tsx: '#61dafb',
+      java: '#007396',
+      csharp: '#239120',
+      cpp: '#f34b7d',
+      go: '#00ADD8',
+      ruby: '#CC342D',
+      rust: '#DEA584',
+      kotlin: '#A97BFF',
+      swift: '#F05138',
+      php: '#777BB4',
+      scala: '#DC322F',
+      haskell: '#5D4F85',
+      perl: '#39457E',
+      r: '#276DC3',
+      dart: '#0175C2',
+      yaml: '#CB171E',
+      xml: '#F16529',
+      sql: '#E38C00',
+      markdown: '#083fa1',
+      dockerfile: '#0db7ed',
+      shell: '#89e051',
+      powershell: '#012456',
+      graphql: '#E10098',
     };
     return colors[lang.toLowerCase()] || currentTheme.textMuted;
   };
@@ -167,22 +195,25 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
       </div>
 
       {/* Code Content */}
-      <pre
-        style={{
-          padding: '20px',
-          margin: '0',
-          backgroundColor: currentTheme.codeBg,
-          fontFamily: 'JetBrains Mono, monospace',
-          fontSize: '14px',
-          lineHeight: '1.5',
-          color: currentTheme.text,
-          overflowX: 'auto',
-          whiteSpace: 'pre-wrap',
-          wordBreak: 'break-word',
-        }}
-      >
-        <code>{children}</code>
-      </pre>
+      <div style={{ margin: '0', overflowX: 'auto' }}>
+        <SyntaxHighlighter
+          language={language.toLowerCase()}
+          style={currentTheme.bg === themes.dark.bg ? vscDarkPlus : vs}
+          customStyle={{
+            margin: '0',
+            padding: '20px',
+            backgroundColor: 'transparent',
+            fontFamily: 'JetBrains Mono, monospace',
+            fontSize: '14px',
+            lineHeight: '1.5',
+            borderRadius: '0',
+          }}
+          wrapLines={true}
+          wrapLongLines={true}
+        >
+          {children}
+        </SyntaxHighlighter>
+      </div>
 
       {/* Code Output */}
       {output && (
