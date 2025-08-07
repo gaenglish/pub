@@ -16,11 +16,10 @@ async function testLoadPlatforms() {
   }
 }
 
-testLoadPlatforms()
-  .then(success => {
-    if (success) {
-      console.log('Test passed! The platforms article loaded successfully.');
-    } else {
-      console.log('Test failed! The platforms article could not be loaded.');
-    }
-  });
+testLoadPlatforms().then(success => {
+  if (success) {
+    console.log('Test passed! The platforms article loaded successfully.');
+  } else {
+    console.log('Test failed! The platforms article could not be loaded.');
+  }
+});

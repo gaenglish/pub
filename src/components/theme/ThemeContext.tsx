@@ -14,7 +14,7 @@ export const themes = {
     border: '#2a2a2a',
     accent: '#00d4ff',
     accentSecondary: '#39ff14',
-    codeBg: '#1a1a1a'
+    codeBg: '#1a1a1a',
   },
   light: {
     bg: '#ffffff',
@@ -26,8 +26,8 @@ export const themes = {
     border: '#dee2e6',
     accent: '#00d4ff',
     accentSecondary: '#28a745',
-    codeBg: '#f8f9fa'
-  }
+    codeBg: '#f8f9fa',
+  },
 };
 
 export type ThemeType = typeof themes.dark;

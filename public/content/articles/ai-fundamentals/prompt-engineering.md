@@ -1,13 +1,13 @@
 ---
-title: "Prompt Engineering: The Art of AI Communication"
+title: 'Prompt Engineering: The Art of AI Communication'
 description: "Master the essential techniques for crafting effective prompts that unlock AI's full potential in your applications."
-author: "pub team"
-date: "2025-01-15"
-category: "ai-fundamentals"
-tags: ["ai", "prompts", "llm", "gpt", "communication", "optimization"]
-difficulty: "beginner"
-estimatedTime: "20 min read"
-prerequisites: ["Basic understanding of AI/LLMs"]
+author: 'pub team'
+date: '2025-01-15'
+category: 'ai-fundamentals'
+tags: ['ai', 'prompts', 'llm', 'gpt', 'communication', 'optimization']
+difficulty: 'beginner'
+estimatedTime: '20 min read'
+prerequisites: ['Basic understanding of AI/LLMs']
 ---
 
 # Prompt Engineering: The Art of AI Communication
@@ -19,7 +19,7 @@ Prompt engineering is the practice of designing and optimizing text prompts to a
 The difference between a mediocre and exceptional AI application often lies in how well you communicate with the model. A well-crafted prompt can:
 
 - **Increase accuracy** by 40-80% compared to basic prompts
-- **Reduce hallucinations** and improve factual reliability  
+- **Reduce hallucinations** and improve factual reliability
 - **Generate consistent outputs** across different runs
 - **Save tokens and reduce costs** through efficient communication
 - **Enable complex reasoning** through structured thinking
@@ -29,28 +29,32 @@ The difference between a mediocre and exceptional AI application often lies in h
 ### 1. Be Specific and Clear
 
 **L Vague Prompt:**
+
 ```text
 Write about AI
 ```
 
 ** Specific Prompt:**
+
 ```text
-Write a 500-word technical blog post explaining how transformer 
-architecture works, aimed at software developers with basic ML 
+Write a 500-word technical blog post explaining how transformer
+architecture works, aimed at software developers with basic ML
 knowledge. Include code examples and focus on practical applications.
 ```
 
 ### 2. Provide Context and Examples
 
 **L No Context:**
+
 ```text
 Summarize this article
 ```
 
 ** With Context:**
+
 ```text
-You are a technical writer for developers. Summarize this research 
-paper in 3 bullet points, focusing on practical implications for 
+You are a technical writer for developers. Summarize this research
+paper in 3 bullet points, focusing on practical implications for
 building AI applications. Use simple language and avoid jargon.
 
 Article: [content here]
@@ -62,7 +66,7 @@ Article: [content here]
 ROLE: Senior software architect
 TASK: Code review
 INPUT: [code snippet]
-OUTPUT FORMAT: 
+OUTPUT FORMAT:
 - Security issues (if any)
 - Performance concerns (if any)
 - Code quality suggestions
@@ -82,7 +86,7 @@ Let me solve this step by step:
 1. First, I'll identify the formula: A = P(1 + r)^t
 2. Then I'll substitute the values: P = 10000, r = 0.05, t = 3
 3. Calculate: A = 10000(1 + 0.05)^3
-4. Solve: A = 10000(1.05)^3 = 10000 × 1.157625 = $11,576.25
+4. Solve: A = 10000(1.05)^3 = 10000 ï¿½ 1.157625 = $11,576.25
 5. Compound interest = $11,576.25 - $10,000 = $1,576.25
 ```
 
@@ -99,7 +103,7 @@ SQL: SELECT * FROM users WHERE created_at >= DATE_SUB(NOW(), INTERVAL 1 WEEK);
 
 Example 2:
 Natural: "Find the top 5 products by revenue"
-SQL: SELECT product_name, SUM(price * quantity) as revenue FROM orders 
+SQL: SELECT product_name, SUM(price * quantity) as revenue FROM orders
      GROUP BY product_name ORDER BY revenue DESC LIMIT 5;
 
 Now convert:
@@ -112,9 +116,9 @@ SQL:
 Assign specific roles to guide behavior:
 
 ```text
-You are a senior DevOps engineer with 10 years of experience in 
-cloud architecture. A junior developer asks you to review their 
-Docker configuration for a Node.js application that will handle 
+You are a senior DevOps engineer with 10 years of experience in
+cloud architecture. A junior developer asks you to review their
+Docker configuration for a Node.js application that will handle
 10,000+ concurrent users.
 
 Review this Dockerfile and provide specific, actionable feedback:
@@ -143,7 +147,7 @@ Generate a complete endpoint for creating a new product with:
 
 ### 2. Debugging Pattern
 
-```text
+````text
 I'm getting an error in my React component. Help me debug this:
 
 ERROR: Cannot read property 'map' of undefined
@@ -159,14 +163,16 @@ function ProductList({ products }) {
     </div>
   );
 }
-```
+````
 
 ANALYSIS NEEDED:
+
 1. What's causing this error?
 2. How to fix it?
 3. Best practices to prevent similar issues?
 4. Improved version of the code
-```
+
+````
 
 ### 3. Code Review Pattern
 
@@ -185,13 +191,14 @@ function authenticateUser(username, password) {
   }
   return { success: false };
 }
-```
+````
 
 Provide feedback in this format:
 =4 Critical: [issues that must be fixed]
-=á Warning: [issues that should be fixed]  
-=¡ Suggestion: [improvements for better code]
-```
+=ï¿½ Warning: [issues that should be fixed]  
+=ï¿½ Suggestion: [improvements for better code]
+
+````
 
 ## Optimization Strategies
 
@@ -205,13 +212,13 @@ const codePrompt = {
   prompt: "Generate a Python function to validate email addresses"
 };
 
-// For creative content - use higher temperature  
+// For creative content - use higher temperature
 const creativePrompt = {
   temperature: 0.8,  // More creative/varied
   max_tokens: 300,
   prompt: "Write a creative product description for wireless headphones"
 };
-```
+````
 
 ### Prompt Chaining
 
@@ -224,7 +231,7 @@ Analyze this user story and extract key requirements:
 "As a user, I want to search for products by name and filter by price range"
 `;
 
-// Step 2: Generate implementation plan  
+// Step 2: Generate implementation plan
 const planPrompt = `
 Based on these requirements: ${analysisResult}
 Create a detailed implementation plan with:
@@ -247,10 +254,10 @@ Use Node.js, Express, and MongoDB.
 
 ```text
 // Too much context confuses the model
-You are an expert developer with 20 years experience in Python, JavaScript, 
-Go, Rust, C++, Java, and Ruby. You've worked at Google, Facebook, Amazon, 
-and startups. You know machine learning, web development, mobile development, 
-blockchain, and quantum computing. You're also a technical writer, architect, 
+You are an expert developer with 20 years experience in Python, JavaScript,
+Go, Rust, C++, Java, and Ruby. You've worked at Google, Facebook, Amazon,
+and startups. You know machine learning, web development, mobile development,
+blockchain, and quantum computing. You're also a technical writer, architect,
 and consultant. You speak 5 languages and have published 10 books...
 
 Now help me fix this Python bug: [simple syntax error]
@@ -265,10 +272,11 @@ Make this code better
 ```
 
 ** Solution: Define specific improvement criteria**
+
 ```text
 Optimize this code for:
 1. Readability (use clear variable names)
-2. Performance (reduce time complexity)  
+2. Performance (reduce time complexity)
 3. Maintainability (add error handling)
 4. Follow Python PEP 8 standards
 ```
@@ -276,7 +284,8 @@ Optimize this code for:
 ### L Pitfall 3: Ignoring Output Format
 
 ** Solution: Specify exact output format**
-```text
+
+````text
 OUTPUT FORMAT:
 ```json
 {
@@ -284,8 +293,9 @@ OUTPUT FORMAT:
   "data": {},
   "message": "descriptive message"
 }
-```
-```
+````
+
+````
 
 ## Testing and Iteration
 
@@ -297,18 +307,18 @@ const promptB = "You are a security expert. Explain JWT tokens to a developer, i
 
 // Test both and measure:
 // - Response quality
-// - Factual accuracy  
+// - Factual accuracy
 // - Completeness
 // - User satisfaction
-```
+````
 
 ### Prompt Versioning
 
 ```javascript
 const promptVersions = {
-  v1: "Fix this bug: [code]",
-  v2: "Debug this code and explain the issue: [code]", 
-  v3: "Analyze this code for bugs, explain the root cause, and provide a fixed version with comments: [code]"
+  v1: 'Fix this bug: [code]',
+  v2: 'Debug this code and explain the issue: [code]',
+  v3: 'Analyze this code for bugs, explain the root cause, and provide a fixed version with comments: [code]',
 };
 ```
 
@@ -316,7 +326,7 @@ const promptVersions = {
 
 ### 1. Validate and Sanitize Inputs
 
-```javascript
+````javascript
 function sanitizePrompt(userInput) {
   // Remove potential injection attempts
   return userInput
@@ -324,7 +334,7 @@ function sanitizePrompt(userInput) {
     .slice(0, 1000) // Limit length
     .trim();
 }
-```
+````
 
 ### 2. Implement Fallbacks
 
@@ -355,7 +365,7 @@ function trackPromptPerformance(prompt, response, metadata) {
     tokensUsed: metadata.tokens,
     latency: metadata.duration,
     success: metadata.success,
-    model: metadata.model
+    model: metadata.model,
   });
 }
 ```
@@ -365,7 +375,7 @@ function trackPromptPerformance(prompt, response, metadata) {
 ### Development Tools
 
 - **LangChain**: Framework for building LLM applications
-- **OpenAI Playground**: Interactive prompt testing environment  
+- **OpenAI Playground**: Interactive prompt testing environment
 - **PromptBase**: Marketplace for proven prompts
 - **Weights & Biases**: Experiment tracking for prompt optimization
 
@@ -373,11 +383,11 @@ function trackPromptPerformance(prompt, response, metadata) {
 
 ```javascript
 const evaluationMetrics = {
-  accuracy: "Factual correctness of the response",
-  relevance: "How well the response addresses the prompt", 
-  coherence: "Logical flow and consistency",
-  completeness: "Coverage of all requested elements",
-  safety: "Absence of harmful or biased content"
+  accuracy: 'Factual correctness of the response',
+  relevance: 'How well the response addresses the prompt',
+  coherence: 'Logical flow and consistency',
+  completeness: 'Coverage of all requested elements',
+  safety: 'Absence of harmful or biased content',
 };
 ```
 
@@ -386,7 +396,7 @@ const evaluationMetrics = {
 Mastering prompt engineering is essential for building robust AI applications. The key is to:
 
 1. **Start simple** and iterate based on results
-2. **Be specific** about what you want  
+2. **Be specific** about what you want
 3. **Provide context** without overwhelming
 4. **Test systematically** and measure results
 5. **Learn continuously** from both successes and failures

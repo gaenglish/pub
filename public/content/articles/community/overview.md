@@ -1,12 +1,12 @@
 ---
-title: "Community Overview"
-description: "Learn about the pub community and how to get involved."
-author: "pub team"
-date: "2025-01-15"
-category: "community"
-tags: ["community", "overview"]
-difficulty: "beginner"
-estimatedTime: "5 min read"
+title: 'Community Overview'
+description: 'Learn about the pub community and how to get involved.'
+author: 'pub team'
+date: '2025-01-15'
+category: 'community'
+tags: ['community', 'overview']
+difficulty: 'beginner'
+estimatedTime: '5 min read'
 ---
 
 # Community Overview

@@ -45,14 +45,17 @@ const SearchBar: React.FC<SearchBarProps> = ({ onArticleSelect }) => {
   // Handle click outside to close search results
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target as Node)
+      ) {
         setShowSearchResults(false);
       }
     }
-    
+
     // Add event listener
     document.addEventListener('mousedown', handleClickOutside);
-    
+
     // Clean up
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
@@ -68,29 +71,31 @@ const SearchBar: React.FC<SearchBarProps> = ({ onArticleSelect }) => {
   };
 
   return (
-    <div 
+    <div
       ref={searchContainerRef}
       style={{
         flex: 1,
         maxWidth: '500px',
         margin: '0 40px',
-        position: 'relative'
+        position: 'relative',
       }}
     >
-      <Search style={{
-        position: 'absolute',
-        left: '12px',
-        top: '50%',
-        transform: 'translateY(-50%)',
-        color: currentTheme.textMuted,
-        width: '18px',
-        height: '18px'
-      }} />
+      <Search
+        style={{
+          position: 'absolute',
+          left: '12px',
+          top: '50%',
+          transform: 'translateY(-50%)',
+          color: currentTheme.textMuted,
+          width: '18px',
+          height: '18px',
+        }}
+      />
       <input
         type="text"
         placeholder="Search documentation..."
         value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
+        onChange={e => setSearchQuery(e.target.value)}
         style={{
           width: '100%',
           padding: '10px 12px 10px 40px',
@@ -98,14 +103,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ onArticleSelect }) => {
           border: `1px solid ${currentTheme.border}`,
           borderRadius: showSearchResults ? '8px 8px 0 0' : '8px',
           color: currentTheme.text,
-          fontSize: '14px'
+          fontSize: '14px',
         }}
       />
-      
+
       {showSearchResults && (
-        <SearchResults 
-          results={searchResults} 
-          isSearching={isSearching} 
+        <SearchResults
+          results={searchResults}
+          isSearching={isSearching}
           onResultClick={handleResultClick}
         />
       )}

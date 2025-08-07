@@ -70,7 +70,7 @@ Resources:
       ImageId: ami-0c55b159cbfafe1f0
       SecurityGroups:
         - !Ref WebServerSecurityGroup
-  
+
   WebServerSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -112,23 +112,23 @@ GCP offers powerful infrastructure and AI capabilities:
 ```yaml
 # Example Google Cloud Deployment Manager template
 resources:
-- name: my-vm
-  type: compute.v1.instance
-  properties:
-    zone: us-central1-a
-    machineType: zones/us-central1-a/machineTypes/n1-standard-1
-    disks:
-    - deviceName: boot
-      type: PERSISTENT
-      boot: true
-      autoDelete: true
-      initializeParams:
-        sourceImage: projects/debian-cloud/global/images/family/debian-10
-    networkInterfaces:
-    - network: global/networks/default
-      accessConfigs:
-      - name: External NAT
-        type: ONE_TO_ONE_NAT
+  - name: my-vm
+    type: compute.v1.instance
+    properties:
+      zone: us-central1-a
+      machineType: zones/us-central1-a/machineTypes/n1-standard-1
+      disks:
+        - deviceName: boot
+          type: PERSISTENT
+          boot: true
+          autoDelete: true
+          initializeParams:
+            sourceImage: projects/debian-cloud/global/images/family/debian-10
+      networkInterfaces:
+        - network: global/networks/default
+          accessConfigs:
+            - name: External NAT
+              type: ONE_TO_ONE_NAT
 ```
 
 ## Kubernetes for Container Orchestration
@@ -152,17 +152,17 @@ spec:
         app: my-app
     spec:
       containers:
-      - name: my-app
-        image: my-app:latest
-        ports:
-        - containerPort: 3000
-        resources:
-          limits:
-            cpu: "0.5"
-            memory: "512Mi"
-          requests:
-            cpu: "0.2"
-            memory: "256Mi"
+        - name: my-app
+          image: my-app:latest
+          ports:
+            - containerPort: 3000
+          resources:
+            limits:
+              cpu: '0.5'
+              memory: '512Mi'
+            requests:
+              cpu: '0.2'
+              memory: '256Mi'
 ---
 apiVersion: v1
 kind: Service
@@ -172,8 +172,8 @@ spec:
   selector:
     app: my-app
   ports:
-  - port: 80
-    targetPort: 3000
+    - port: 80
+      targetPort: 3000
   type: LoadBalancer
 ```
 
@@ -185,15 +185,15 @@ Serverless architectures remove the need to manage infrastructure:
 
 ```javascript
 // Example AWS Lambda function
-exports.handler = async (event) => {
-    console.log('Event:', JSON.stringify(event, null, 2));
-    
-    const response = {
-        statusCode: 200,
-        body: JSON.stringify('Hello from Lambda!'),
-    };
-    
-    return response;
+exports.handler = async event => {
+  console.log('Event:', JSON.stringify(event, null, 2));
+
+  const response = {
+    statusCode: 200,
+    body: JSON.stringify('Hello from Lambda!'),
+  };
+
+  return response;
 };
 ```
 
@@ -202,18 +202,18 @@ exports.handler = async (event) => {
 ```javascript
 // Example Azure Function
 module.exports = async function (context, req) {
-    context.log('JavaScript HTTP trigger function processed a request.');
+  context.log('JavaScript HTTP trigger function processed a request.');
 
-    const name = (req.query.name || (req.body && req.body.name));
-    const responseMessage = name
-        ? "Hello, " + name + ". This HTTP triggered function executed successfully."
-        : "This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.";
+  const name = req.query.name || (req.body && req.body.name);
+  const responseMessage = name
+    ? 'Hello, ' + name + '. This HTTP triggered function executed successfully.'
+    : 'This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.';
 
-    context.res = {
-        status: 200,
-        body: responseMessage
-    };
-}
+  context.res = {
+    status: 200,
+    body: responseMessage,
+  };
+};
 ```
 
 ## Continuous Integration/Continuous Deployment (CI/CD)
@@ -228,35 +228,35 @@ name: Deploy to Production
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v2
-    
-    - name: Set up Node.js
-      uses: actions/setup-node@v2
-      with:
-        node-version: '18'
-        
-    - name: Install dependencies
-      run: npm ci
-      
-    - name: Build
-      run: npm run build
-      
-    - name: Deploy to AWS
-      uses: aws-actions/configure-aws-credentials@v1
-      with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        aws-region: us-east-1
-        
-    - name: Deploy to S3
-      run: aws s3 sync ./build s3://my-app-bucket/ --delete
+      - uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to AWS
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Deploy to S3
+        run: aws s3 sync ./build s3://my-app-bucket/ --delete
 ```
 
 ## Infrastructure as Code (IaC)
@@ -272,7 +272,7 @@ provider "aws" {
 resource "aws_instance" "web_server" {
   ami           = "ami-0c55b159cbfafe1f0"
   instance_type = "t2.micro"
-  
+
   tags = {
     Name = "WebServer"
     Environment = "Production"
@@ -282,7 +282,7 @@ resource "aws_instance" "web_server" {
 resource "aws_s3_bucket" "app_data" {
   bucket = "my-app-data-bucket"
   acl    = "private"
-  
+
   versioning {
     enabled = true
   }

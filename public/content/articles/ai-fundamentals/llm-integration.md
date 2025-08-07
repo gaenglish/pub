@@ -1,13 +1,13 @@
 ---
-title: "LLM Integration Patterns"
-description: "Learn how to seamlessly integrate Large Language Models into your applications with production-ready patterns and best practices."
-author: "pub team"
-date: "2025-01-15"
-category: "ai-fundamentals"
-tags: ["ai", "llm", "openai", "integration"]
-difficulty: "intermediate"
-estimatedTime: "15 min read"
-prerequisites: ["Basic JavaScript", "API concepts"]
+title: 'LLM Integration Patterns'
+description: 'Learn how to seamlessly integrate Large Language Models into your applications with production-ready patterns and best practices.'
+author: 'pub team'
+date: '2025-01-15'
+category: 'ai-fundamentals'
+tags: ['ai', 'llm', 'openai', 'integration']
+difficulty: 'intermediate'
+estimatedTime: '15 min read'
+prerequisites: ['Basic JavaScript', 'API concepts']
 ---
 
 # LLM Integration Patterns
@@ -28,16 +28,16 @@ async function generateResponse(prompt, apiKey) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
+        Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
         model: 'gpt-4',
         messages: [
-          { role: "system", content: "You are a helpful assistant." },
-          { role: "user", content: prompt }
+          { role: 'system', content: 'You are a helpful assistant.' },
+          { role: 'user', content: prompt },
         ],
-        stream: false
-      })
+        stream: false,
+      }),
     });
 
     if (!response.ok) {
@@ -65,24 +65,22 @@ class PromptTemplate {
   }
 
   build(userInput, context = {}) {
-    const messages = [
-      { role: "system", content: this.system }
-    ];
+    const messages = [{ role: 'system', content: this.system }];
 
     // Add few-shot examples
     this.examples.forEach(example => {
       messages.push(
-        { role: "user", content: example.input },
-        { role: "assistant", content: example.output }
+        { role: 'user', content: example.input },
+        { role: 'assistant', content: example.output }
       );
     });
 
     // Add current request with context
-    const enhancedInput = context.additionalContext 
+    const enhancedInput = context.additionalContext
       ? `Context: ${context.additionalContext}\n\nRequest: ${userInput}`
       : userInput;
 
-    messages.push({ role: "user", content: enhancedInput });
+    messages.push({ role: 'user', content: enhancedInput });
     return messages;
   }
 }
@@ -102,20 +100,20 @@ class AIClient {
 
   async generateWithRetry(messages, options = {}) {
     let lastError;
-    
+
     for (let attempt = 0; attempt < this.maxRetries; attempt++) {
       try {
         const response = await fetch(OPENAI_API_URL, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${this.apiKey}`
+            Authorization: `Bearer ${this.apiKey}`,
           },
           body: JSON.stringify({
             messages,
             model: options.model || 'gpt-4',
-            ...options
-          })
+            ...options,
+          }),
         });
 
         if (!response.ok) {
@@ -125,23 +123,21 @@ class AIClient {
         return await response.json();
       } catch (error) {
         lastError = error;
-        
+
         // Don't retry on certain errors
         if (error.message.includes('400') || error.message.includes('401')) {
           throw error;
         }
-        
+
         // Exponential backoff with jitter
         if (attempt < this.maxRetries - 1) {
           const delay = this.baseDelay * Math.pow(2, attempt);
           const jitter = Math.random() * 1000;
-          await new Promise(resolve => 
-            setTimeout(resolve, delay + jitter)
-          );
+          await new Promise(resolve => setTimeout(resolve, delay + jitter));
         }
       }
     }
-    
+
     throw new Error(`Failed after ${this.maxRetries} attempts: ${lastError.message}`);
   }
 }

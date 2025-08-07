@@ -21,7 +21,7 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({ className }) => {
         color: currentTheme.text,
         cursor: 'pointer',
         padding: '8px',
-        borderRadius: '6px'
+        borderRadius: '6px',
       }}
       aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
     >

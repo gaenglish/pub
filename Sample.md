@@ -4,17 +4,17 @@ Create these files in your `public/content/articles/` directory:
 
 ## public/content/articles/ai-fundamentals/llm-integration.md
 
-```markdown
+````markdown
 ---
-title: "LLM Integration Patterns"
-description: "Learn how to seamlessly integrate Large Language Models into your applications with production-ready patterns and best practices."
-author: "pub team"
-date: "2025-01-15"
-category: "ai-fundamentals"
-tags: ["ai", "llm", "openai", "integration"]
-difficulty: "intermediate"
-estimatedTime: "15 min read"
-prerequisites: ["Basic JavaScript", "API concepts"]
+title: 'LLM Integration Patterns'
+description: 'Learn how to seamlessly integrate Large Language Models into your applications with production-ready patterns and best practices.'
+author: 'pub team'
+date: '2025-01-15'
+category: 'ai-fundamentals'
+tags: ['ai', 'llm', 'openai', 'integration']
+difficulty: 'intermediate'
+estimatedTime: '15 min read'
+prerequisites: ['Basic JavaScript', 'API concepts']
 ---
 
 # LLM Integration Patterns
@@ -35,16 +35,16 @@ async function generateResponse(prompt, apiKey) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
+        Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
         model: 'gpt-4',
         messages: [
-          { role: "system", content: "You are a helpful assistant." },
-          { role: "user", content: prompt }
+          { role: 'system', content: 'You are a helpful assistant.' },
+          { role: 'user', content: prompt },
         ],
-        stream: false
-      })
+        stream: false,
+      }),
     });
 
     if (!response.ok) {
@@ -59,6 +59,7 @@ async function generateResponse(prompt, apiKey) {
   }
 }
 ```
+````
 
 ## Advanced Prompt Engineering
 
@@ -72,24 +73,22 @@ class PromptTemplate {
   }
 
   build(userInput, context = {}) {
-    const messages = [
-      { role: "system", content: this.system }
-    ];
+    const messages = [{ role: 'system', content: this.system }];
 
     // Add few-shot examples
     this.examples.forEach(example => {
       messages.push(
-        { role: "user", content: example.input },
-        { role: "assistant", content: example.output }
+        { role: 'user', content: example.input },
+        { role: 'assistant', content: example.output }
       );
     });
 
     // Add current request with context
-    const enhancedInput = context.additionalContext 
+    const enhancedInput = context.additionalContext
       ? `Context: ${context.additionalContext}\n\nRequest: ${userInput}`
       : userInput;
 
-    messages.push({ role: "user", content: enhancedInput });
+    messages.push({ role: 'user', content: enhancedInput });
     return messages;
   }
 }
@@ -109,20 +108,20 @@ class AIClient {
 
   async generateWithRetry(messages, options = {}) {
     let lastError;
-    
+
     for (let attempt = 0; attempt < this.maxRetries; attempt++) {
       try {
         const response = await fetch(OPENAI_API_URL, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${this.apiKey}`
+            Authorization: `Bearer ${this.apiKey}`,
           },
           body: JSON.stringify({
             messages,
             model: options.model || 'gpt-4',
-            ...options
-          })
+            ...options,
+          }),
         });
 
         if (!response.ok) {
@@ -132,23 +131,21 @@ class AIClient {
         return await response.json();
       } catch (error) {
         lastError = error;
-        
+
         // Don't retry on certain errors
         if (error.message.includes('400') || error.message.includes('401')) {
           throw error;
         }
-        
+
         // Exponential backoff with jitter
         if (attempt < this.maxRetries - 1) {
           const delay = this.baseDelay * Math.pow(2, attempt);
           const jitter = Math.random() * 1000;
-          await new Promise(resolve => 
-            setTimeout(resolve, delay + jitter)
-          );
+          await new Promise(resolve => setTimeout(resolve, delay + jitter));
         }
       }
     }
-    
+
     throw new Error(`Failed after ${this.maxRetries} attempts: ${lastError.message}`);
   }
 }
@@ -167,7 +164,8 @@ class AIClient {
 - Explore [Vector Databases](./vector-databases) for semantic search
 - Learn about [Prompt Engineering](./prompt-engineering) techniques
 - Check out [AI-Assisted Debugging](./ai-debugging) workflows
-```
+
+````
 
 ## public/content/articles/ai-fundamentals/vector-databases.md
 
@@ -212,7 +210,7 @@ await pinecone.init({
 });
 
 const index = pinecone.Index('your-index-name');
-```
+````
 
 ## Generating Embeddings
 
@@ -224,12 +222,12 @@ async function generateEmbedding(text, apiKey) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${apiKey}`
+      Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
       model: 'text-embedding-ada-002',
-      input: text
-    })
+      input: text,
+    }),
   });
 
   const data = await response.json();
@@ -244,10 +242,10 @@ Store embeddings with rich metadata for better search results:
 ```javascript
 async function insertDocuments(documents, apiKey) {
   const vectors = [];
-  
+
   for (const doc of documents) {
     const embedding = await generateEmbedding(doc.content, apiKey);
-    
+
     vectors.push({
       id: doc.id,
       values: embedding,
@@ -257,8 +255,8 @@ async function insertDocuments(documents, apiKey) {
         category: doc.category,
         author: doc.author,
         timestamp: new Date().toISOString(),
-        url: doc.url
-      }
+        url: doc.url,
+      },
     });
   }
 
@@ -279,24 +277,24 @@ Perform semantic search with metadata filtering:
 async function semanticSearch(query, apiKey, options = {}) {
   // Generate embedding for the search query
   const queryEmbedding = await generateEmbedding(query, apiKey);
-  
+
   // Search with optional metadata filters
   const searchRequest = {
     vector: queryEmbedding,
     topK: options.limit || 10,
     includeMetadata: true,
-    includeValues: false
+    includeValues: false,
   };
-  
+
   // Add metadata filters if provided
   if (options.category) {
     searchRequest.filter = {
-      category: { $eq: options.category }
+      category: { $eq: options.category },
     };
   }
-  
+
   const results = await index.query(searchRequest);
-  
+
   // Format results with scores
   return results.matches.map(match => ({
     id: match.id,
@@ -304,7 +302,7 @@ async function semanticSearch(query, apiKey, options = {}) {
     title: match.metadata.title,
     content: match.metadata.content,
     category: match.metadata.category,
-    url: match.metadata.url
+    url: match.metadata.url,
   }));
 }
 ```
@@ -325,7 +323,7 @@ class HybridSearchEngine {
     // Parallel execution of both search types
     const [semanticResults, keywordResults] = await Promise.all([
       this.semanticSearch(query, options),
-      this.keywordSearch(query, options)
+      this.keywordSearch(query, options),
     ]);
 
     // Combine and rank results
@@ -336,7 +334,7 @@ class HybridSearchEngine {
     const combined = new Map();
     const weights = {
       semantic: options.semanticWeight || 0.7,
-      keyword: options.keywordWeight || 0.3
+      keyword: options.keywordWeight || 0.3,
     };
 
     // Add semantic results
@@ -378,20 +376,20 @@ class VectorDBOptimizer {
   // Cache frequently accessed embeddings
   async getCachedEmbedding(text, apiKey) {
     const cacheKey = this.hashText(text);
-    
+
     if (this.cache.has(cacheKey)) {
       return this.cache.get(cacheKey);
     }
 
     const embedding = await generateEmbedding(text, apiKey);
     this.cache.set(cacheKey, embedding);
-    
+
     // Limit cache size
     if (this.cache.size > 1000) {
       const firstKey = this.cache.keys().next().value;
       this.cache.delete(firstKey);
     }
-    
+
     return embedding;
   }
 
@@ -402,9 +400,7 @@ class VectorDBOptimizer {
       batches.push(vectors.slice(i, i + this.batchSize));
     }
 
-    const promises = batches.map(batch => 
-      this.index.upsert({ vectors: batch })
-    );
+    const promises = batches.map(batch => this.index.upsert({ vectors: batch }));
 
     return Promise.all(promises);
   }
@@ -414,7 +410,7 @@ class VectorDBOptimizer {
     let hash = 0;
     for (let i = 0; i < text.length; i++) {
       const char = text.charCodeAt(i);
-      hash = ((hash << 5) - hash) + char;
+      hash = (hash << 5) - hash + char;
       hash = hash & hash; // Convert to 32-bit integer
     }
     return hash.toString();
@@ -435,7 +431,7 @@ class VectorDBOptimizer {
 ## Common Use Cases
 
 - **Semantic search** in documentation
-- **Recommendation systems** based on content similarity  
+- **Recommendation systems** based on content similarity
 - **Duplicate detection** and content clustering
 - **Question-answering systems** with context retrieval
 - **Content moderation** using similarity detection
@@ -445,7 +441,8 @@ class VectorDBOptimizer {
 - Learn about [Prompt Engineering](./prompt-engineering) for better queries
 - Explore [AI-Assisted Debugging](./ai-debugging) techniques
 - Check out [LLM Integration](./llm-integration) patterns
-```
+
+````
 
 ## public/content/articles/platforms/cross-platform.md
 
@@ -470,17 +467,19 @@ Modern AI applications need to work across multiple platforms. This guide shows 
 
 A well-designed cross-platform AI app separates concerns:
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Web (React)   │    │ Mobile (RN)     │    │ Desktop (Electron) │
-├─────────────────┤    ├─────────────────┤    ├─────────────────┤
-│  Shared UI Components & AI Logic        │    
+````
+
+┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+│ Web (React) │ │ Mobile (RN) │ │ Desktop (Electron) │
+├─────────────────┤ ├─────────────────┤ ├─────────────────┤
+│ Shared UI Components & AI Logic │  
 ├─────────────────────────────────────────┤
-│  Platform Adapters (API, Storage)      │
+│ Platform Adapters (API, Storage) │
 ├─────────────────────────────────────────┤
-│  Core AI Services (LLM, Embeddings)    │
+│ Core AI Services (LLM, Embeddings) │
 └─────────────────────────────────────────┘
-```
+
+````
 
 ## Shared AI Service Layer
 
@@ -534,7 +533,7 @@ export class AIService {
     return data.data[0].embedding;
   }
 }
-```
+````
 
 ## React Native Implementation
 
@@ -550,14 +549,14 @@ const AIChat = () => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  
+
   const aiService = new AIService({
-    apiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY
+    apiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY,
   });
 
   const sendMessage = async () => {
     if (!input.trim()) return;
-    
+
     const userMessage = { role: 'user', content: input };
     const newMessages = [...messages, userMessage];
     setMessages(newMessages);
@@ -569,10 +568,13 @@ const AIChat = () => {
       setMessages([...newMessages, { role: 'assistant', content: response }]);
     } catch (error) {
       console.error('AI Error:', error);
-      setMessages([...newMessages, { 
-        role: 'assistant', 
-        content: 'Sorry, I encountered an error. Please try again.' 
-      }]);
+      setMessages([
+        ...newMessages,
+        {
+          role: 'assistant',
+          content: 'Sorry, I encountered an error. Please try again.',
+        },
+      ]);
     } finally {
       setLoading(false);
     }
@@ -582,16 +584,19 @@ const AIChat = () => {
     <View style={styles.container}>
       <ScrollView style={styles.messagesContainer}>
         {messages.map((message, index) => (
-          <View key={index} style={[
-            styles.message,
-            message.role === 'user' ? styles.userMessage : styles.aiMessage
-          ]}>
+          <View
+            key={index}
+            style={[
+              styles.message,
+              message.role === 'user' ? styles.userMessage : styles.aiMessage,
+            ]}
+          >
             <Text style={styles.messageText}>{message.content}</Text>
           </View>
         ))}
         {loading && <Text style={styles.loading}>AI is typing...</Text>}
       </ScrollView>
-      
+
       <View style={styles.inputContainer}>
         <TextInput
           style={styles.textInput}
@@ -601,11 +606,7 @@ const AIChat = () => {
           multiline
           maxHeight={100}
         />
-        <TouchableOpacity 
-          style={styles.sendButton} 
-          onPress={sendMessage}
-          disabled={loading}
-        >
+        <TouchableOpacity style={styles.sendButton} onPress={sendMessage} disabled={loading}>
           <Text style={styles.sendButtonText}>Send</Text>
         </TouchableOpacity>
       </View>
@@ -694,8 +695,8 @@ function createWindow() {
     height: 800,
     webPreferences: {
       nodeIntegration: true,
-      contextIsolation: false
-    }
+      contextIsolation: false,
+    },
   });
 
   mainWindow.loadFile('desktop/index.html');
@@ -707,9 +708,9 @@ app.whenReady().then(createWindow);
 ipcMain.handle('ai-request', async (event, { messages, options }) => {
   try {
     const aiService = new AIService({
-      apiKey: process.env.OPENAI_API_KEY
+      apiKey: process.env.OPENAI_API_KEY,
     });
-    
+
     const response = await aiService.generateResponse(messages, options);
     return { success: true, data: response };
   } catch (error) {
@@ -734,48 +735,48 @@ export const useAIStore = create(
       messages: [],
       loading: false,
       error: null,
-      
-      addMessage: (message) => 
-        set((state) => ({ 
-          messages: [...state.messages, message] 
+
+      addMessage: message =>
+        set(state => ({
+          messages: [...state.messages, message],
         })),
-      
-      setLoading: (loading) => set({ loading }),
-      
-      setError: (error) => set({ error }),
-      
+
+      setLoading: loading => set({ loading }),
+
+      setError: error => set({ error }),
+
       sendMessage: async (content, apiKey) => {
         const { messages } = get();
         const userMessage = { role: 'user', content };
-        
-        set((state) => ({ 
+
+        set(state => ({
           messages: [...state.messages, userMessage],
           loading: true,
-          error: null
+          error: null,
         }));
 
         try {
           const aiService = new AIService({ apiKey });
-          const response = await aiService.generateResponse([
-            ...messages,
-            userMessage
-          ]);
-          
-          set((state) => ({
-            messages: [...state.messages, { 
-              role: 'assistant', 
-              content: response 
-            }],
-            loading: false
+          const response = await aiService.generateResponse([...messages, userMessage]);
+
+          set(state => ({
+            messages: [
+              ...state.messages,
+              {
+                role: 'assistant',
+                content: response,
+              },
+            ],
+            loading: false,
           }));
         } catch (error) {
-          set({ 
+          set({
             error: error.message,
-            loading: false
+            loading: false,
           });
         }
       },
-      
+
       clearMessages: () => set({ messages: [] }),
     }),
     {
@@ -802,7 +803,7 @@ export const getPlatform = () => {
 
 export const getStorageAdapter = () => {
   const platform = getPlatform();
-  
+
   switch (platform) {
     case 'electron':
       return require('electron-store');
@@ -811,25 +812,25 @@ export const getStorageAdapter = () => {
     default:
       return {
         setItem: (key, value) => localStorage.setItem(key, value),
-        getItem: (key) => localStorage.getItem(key),
-        removeItem: (key) => localStorage.removeItem(key),
+        getItem: key => localStorage.getItem(key),
+        removeItem: key => localStorage.removeItem(key),
       };
   }
 };
 
 export const getNetworkAdapter = () => {
   const platform = getPlatform();
-  
+
   if (platform === 'react-native') {
     return require('@react-native-community/netinfo');
   }
-  
+
   return {
-    addEventListener: (callback) => {
+    addEventListener: callback => {
       window.addEventListener('online', () => callback(true));
       window.addEventListener('offline', () => callback(false));
     },
-    isConnected: () => navigator.onLine
+    isConnected: () => navigator.onLine,
   };
 };
 ```
@@ -852,18 +853,16 @@ describe('AIService', () => {
 
   test('should generate response successfully', async () => {
     const mockResponse = {
-      choices: [{ message: { content: 'Test response' } }]
+      choices: [{ message: { content: 'Test response' } }],
     };
-    
+
     fetch.mockResolvedValueOnce({
       ok: true,
       json: async () => mockResponse,
     });
 
     const aiService = new AIService({ apiKey: 'test-key' });
-    const response = await aiService.generateResponse([
-      { role: 'user', content: 'Hello' }
-    ]);
+    const response = await aiService.generateResponse([{ role: 'user', content: 'Hello' }]);
 
     expect(response).toBe('Test response');
     expect(fetch).toHaveBeenCalledWith(
@@ -871,8 +870,8 @@ describe('AIService', () => {
       expect.objectContaining({
         method: 'POST',
         headers: expect.objectContaining({
-          'Authorization': 'Bearer test-key'
-        })
+          Authorization: 'Bearer test-key',
+        }),
       })
     );
   });
@@ -884,10 +883,10 @@ describe('AIService', () => {
     });
 
     const aiService = new AIService({ apiKey: 'invalid-key' });
-    
-    await expect(
-      aiService.generateResponse([{ role: 'user', content: 'Hello' }])
-    ).rejects.toThrow('AI Service Error: 401');
+
+    await expect(aiService.generateResponse([{ role: 'user', content: 'Hello' }])).rejects.toThrow(
+      'AI Service Error: 401'
+    );
   });
 });
 ```
@@ -904,11 +903,11 @@ Deploy to multiple platforms efficiently:
     "build:mobile": "expo build:android && expo build:ios",
     "build:desktop": "electron-builder",
     "build:all": "npm run build:web && npm run build:mobile && npm run build:desktop",
-    
+
     "dev:web": "next dev",
     "dev:mobile": "expo start",
     "dev:desktop": "electron .",
-    
+
     "test:cross-platform": "jest --projects web mobile desktop"
   }
 }
@@ -933,6 +932,7 @@ Deploy to multiple platforms efficiently:
 - **Network optimization** for mobile
 
 This cross-platform approach ensures your AI application works seamlessly across web, mobile, and desktop while maintaining a single codebase for core functionality.
+
 ```
             ...options
           })
@@ -945,23 +945,23 @@ This cross-platform approach ensures your AI application works seamlessly across
         return await response.json();
       } catch (error) {
         lastError = error;
-        
+
         // Don't retry on certain errors
         if (error.message.includes('400') || error.message.includes('401')) {
           throw error;
         }
-        
+
         // Exponential backoff with jitter
         if (attempt < this.maxRetries - 1) {
           const delay = this.baseDelay * Math.pow(2, attempt);
           const jitter = Math.random() * 1000;
-          await new Promise(resolve => 
+          await new Promise(resolve =>
             setTimeout(resolve, delay + jitter)
           );
         }
       }
     }
-    
+
     throw new Error(`Failed after ${this.maxRetries} attempts: ${lastError.message}`);
   }
 }
@@ -980,7 +980,8 @@ This cross-platform approach ensures your AI application works seamlessly across
 - Explore [Vector Databases](./vector-databases) for semantic search
 - Learn about [Prompt Engineering](./prompt-engineering) techniques
 - Check out [AI-Assisted Debugging](./ai-debugging) workflows
-```
+
+````
 
 ## public/content/articles/ai-fundamentals/vector-databases.md
 
@@ -1007,3 +1008,4 @@ Traditional databases excel at exact matches, but AI applications often need sem
 
 - **Storing high-dimensional embeddings** efficiently
 - **Finding similar vectors**
+````

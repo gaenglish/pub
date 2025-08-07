@@ -16,20 +16,20 @@ async function getArticleFiles(): Promise<string[]> {
         'platforms/cross-platform.md',
         'platforms/native-development.md',
         'platforms/cloud-deployment.md',
-        'community/overview.md'
+        'community/overview.md',
       ];
     }
-    
+
     const response = await fetch('/api/articles');
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     }
-    
+
     const data = await response.json();
     return data.articles.map((article: { filePath: string }) => article.filePath);
   } catch (error) {
     console.error('Failed to get article files:', error);
-    
+
     // Fallback to known files if API fails
     return [
       'ai-fundamentals/llm-integration.md',
@@ -39,7 +39,7 @@ async function getArticleFiles(): Promise<string[]> {
       'platforms/cross-platform.md',
       'platforms/native-development.md',
       'platforms/cloud-deployment.md',
-      'community/overview.md'
+      'community/overview.md',
     ];
   }
 }
@@ -66,7 +66,7 @@ export async function searchArticles(query: string): Promise<SearchResult[]> {
 
   const normalizedQuery = query.toLowerCase().trim();
   const searchTerms = normalizedQuery.split(/\s+/).filter(term => term.length > 1);
-  
+
   if (searchTerms.length === 0) {
     return [];
   }
@@ -83,14 +83,14 @@ export async function searchArticles(query: string): Promise<SearchResult[]> {
         if (!response.ok) continue;
 
         const content = await response.text();
-        
+
         // Skip empty files
         if (!content.trim()) {
           continue;
         }
 
         const { data: frontmatter, content: articleContent } = matter(content);
-        
+
         // Skip files without proper metadata
         if (!frontmatter.title) {
           continue;
@@ -134,13 +134,13 @@ export async function searchArticles(query: string): Promise<SearchResult[]> {
           const termIndex = normalizedContent.indexOf(term);
           if (termIndex !== -1) {
             relevance += 1;
-            
+
             // Extract excerpt around the first match if we don't have one yet
             if (!matchedExcerpt) {
               const start = Math.max(0, termIndex - 50);
               const end = Math.min(normalizedContent.length, termIndex + term.length + 100);
               matchedExcerpt = normalizedContent.substring(start, end);
-              
+
               // Add ellipsis if needed
               if (start > 0) {
                 matchedExcerpt = '...' + matchedExcerpt;
@@ -155,10 +155,7 @@ export async function searchArticles(query: string): Promise<SearchResult[]> {
         // Only include results with some relevance
         if (relevance > 0) {
           // Create article ID from file path
-          const id = filePath
-            .replace(/\.md$/, '')
-            .replace(/\//g, '-')
-            .toLowerCase();
+          const id = filePath.replace(/\.md$/, '').replace(/\//g, '-').toLowerCase();
 
           // Determine category from file path
           const pathParts = filePath.split('/');
@@ -176,7 +173,7 @@ export async function searchArticles(query: string): Promise<SearchResult[]> {
             category,
             filePath,
             excerpt: matchedExcerpt,
-            relevance
+            relevance,
           });
         }
       } catch (error) {

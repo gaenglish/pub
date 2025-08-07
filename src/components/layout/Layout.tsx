@@ -19,38 +19,40 @@ const Layout: React.FC<LayoutProps> = ({
   navigation,
   activeSection,
   navigationLoading,
-  onSectionChange
+  onSectionChange,
 }) => {
   const { currentTheme } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
-  
+
   // Handle responsive behavior after hydration
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 768);
       setIsTablet(window.innerWidth <= 1024);
     };
-    
+
     // Set initial values
     handleResize();
-    
+
     // Add event listener
     window.addEventListener('resize', handleResize);
-    
+
     // Clean up
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
-      backgroundColor: currentTheme.bg,
-      color: currentTheme.text
-    }}>
-      <Header 
+    <div
+      style={{
+        minHeight: '100vh',
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+        backgroundColor: currentTheme.bg,
+        color: currentTheme.text,
+      }}
+    >
+      <Header
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         isTablet={isTablet}
@@ -58,7 +60,7 @@ const Layout: React.FC<LayoutProps> = ({
       />
 
       <div style={{ display: 'flex', marginTop: '60px', minHeight: 'calc(100vh - 60px)' }}>
-        <Sidebar 
+        <Sidebar
           navigation={navigation}
           activeSection={activeSection}
           sidebarOpen={sidebarOpen}
@@ -68,11 +70,13 @@ const Layout: React.FC<LayoutProps> = ({
           onSidebarClose={() => setSidebarOpen(false)}
         />
 
-        <main style={{
-          flex: 1,
-          marginLeft: isTablet ? '0' : '280px',
-          minHeight: 'calc(100vh - 60px)'
-        }}>
+        <main
+          style={{
+            flex: 1,
+            marginLeft: isTablet ? '0' : '280px',
+            minHeight: 'calc(100vh - 60px)',
+          }}
+        >
           {children}
         </main>
       </div>

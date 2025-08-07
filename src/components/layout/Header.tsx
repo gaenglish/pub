@@ -18,31 +18,35 @@ const Header: React.FC<HeaderProps> = ({
   sidebarOpen,
   setSidebarOpen,
   isTablet,
-  onSectionChange
+  onSectionChange,
 }) => {
   const { currentTheme } = useTheme();
 
   return (
-    <header style={{
-      position: 'fixed',
-      top: '0',
-      left: '0',
-      right: '0',
-      height: '60px',
-      backgroundColor: currentTheme.bgSecondary,
-      borderBottom: `1px solid ${currentTheme.border}`,
-      zIndex: 1000,
-      backdropFilter: 'blur(10px)'
-    }}>
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        height: '100%',
-        padding: '0 20px',
-        maxWidth: '1400px',
-        margin: '0 auto'
-      }}>
+    <header
+      style={{
+        position: 'fixed',
+        top: '0',
+        left: '0',
+        right: '0',
+        height: '60px',
+        backgroundColor: currentTheme.bgSecondary,
+        borderBottom: `1px solid ${currentTheme.border}`,
+        zIndex: 1000,
+        backdropFilter: 'blur(10px)',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          height: '100%',
+          padding: '0 20px',
+          maxWidth: '1400px',
+          margin: '0 auto',
+        }}
+      >
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
           <button
             style={{
@@ -52,7 +56,7 @@ const Header: React.FC<HeaderProps> = ({
               color: currentTheme.text,
               cursor: 'pointer',
               padding: '8px',
-              borderRadius: '6px'
+              borderRadius: '6px',
             }}
             onClick={() => setSidebarOpen(!sidebarOpen)}
             aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
@@ -68,7 +72,7 @@ const Header: React.FC<HeaderProps> = ({
               fontFamily: 'JetBrains Mono, monospace',
               color: currentTheme.accent,
               cursor: 'pointer',
-              textDecoration: 'none'
+              textDecoration: 'none',
             }}
           >
             pub

@@ -35,7 +35,7 @@ const theme = {
     border: '#2a2a2a',
     accent: '#00d4ff',
     accentSecondary: '#39ff14',
-    codeBg: '#1a1a1a'
+    codeBg: '#1a1a1a',
   },
   light: {
     bg: '#ffffff',
@@ -47,8 +47,8 @@ const theme = {
     border: '#dee2e6',
     accent: '#00d4ff',
     accentSecondary: '#28a745',
-    codeBg: '#f8f9fa'
-  }
+    codeBg: '#f8f9fa',
+  },
 };
 
 export default function ArticlePage() {
@@ -78,7 +78,7 @@ export default function ArticlePage() {
         console.error('Failed to load article:', error);
         setArticle({
           metadata: { title: 'Article Not Found', description: 'This article is coming soon!' },
-          content: '# Coming Soon\n\nThis section is under construction. Check back soon!'
+          content: '# Coming Soon\n\nThis section is under construction. Check back soon!',
         });
       } finally {
         setLoading(false);
@@ -94,14 +94,16 @@ export default function ArticlePage() {
 
   if (loading) {
     return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        backgroundColor: currentTheme.bg,
-        color: currentTheme.textSecondary
-      }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '100vh',
+          backgroundColor: currentTheme.bg,
+          color: currentTheme.textSecondary,
+        }}
+      >
         Loading article...
       </div>
     );
@@ -109,14 +111,16 @@ export default function ArticlePage() {
 
   if (!article) {
     return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        backgroundColor: currentTheme.bg,
-        color: currentTheme.textSecondary
-      }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '100vh',
+          backgroundColor: currentTheme.bg,
+          color: currentTheme.textSecondary,
+        }}
+      >
         Article not found
       </div>
     );

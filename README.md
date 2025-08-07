@@ -28,7 +28,7 @@ pub-website/
 │   ├── layout.tsx            # Root layout with SEO
 │   └── globals.css           # Global styles
 ├── components/
-│   ├── PubWebsite.tsx        # Main website component  
+│   ├── PubWebsite.tsx        # Main website component
 │   ├── ArticleRenderer.tsx   # Markdown article renderer
 │   └── CodeBlock.tsx         # Interactive code blocks
 ├── lib/
@@ -50,7 +50,7 @@ pub-website/
 
 ```bash
 mkdir -p public/content/articles/ai-fundamentals
-mkdir -p public/content/articles/platforms  
+mkdir -p public/content/articles/platforms
 mkdir -p public/content/articles/community
 ```
 
@@ -72,16 +72,16 @@ Open [http://localhost:3000](http://localhost:3000) to see your documentation si
 
 Create a new `.md` file in the appropriate category folder:
 
-```markdown
+````markdown
 ---
-title: "Your Article Title"
-description: "Brief description for SEO"
-author: "Your Name"  
-date: "2025-01-15"
-category: "ai-fundamentals"
-tags: ["ai", "tutorial", "beginner"]
-difficulty: "beginner"
-estimatedTime: "10 min read"
+title: 'Your Article Title'
+description: 'Brief description for SEO'
+author: 'Your Name'
+date: '2025-01-15'
+category: 'ai-fundamentals'
+tags: ['ai', 'tutorial', 'beginner']
+difficulty: 'beginner'
+estimatedTime: '10 min read'
 ---
 
 # Your Article Title
@@ -91,9 +91,11 @@ Your content here...
 ## Code Example
 
 ```javascript
-console.log("Hello, pub!");
+console.log('Hello, pub!');
 ```
-```
+````
+
+````
 
 ### 2. Update Navigation
 
@@ -102,10 +104,10 @@ Add your article to `lib/navigation.ts`:
 ```typescript
 {
   id: 'your-article',
-  label: 'Your Article Title', 
+  label: 'Your Article Title',
   file: 'category/your-article.md'
 }
-```
+````
 
 ### 3. Test Your Article
 
@@ -120,12 +122,12 @@ Update colors in `components/PubWebsite.tsx`:
 ```typescript
 const theme = {
   dark: {
-    accent: '#00d4ff',        // Your brand color
-    bg: '#0a0a0a',           // Background
-    text: '#ffffff',         // Text
+    accent: '#00d4ff', // Your brand color
+    bg: '#0a0a0a', // Background
+    text: '#ffffff', // Text
     // ... other colors
-  }
-}
+  },
+};
 ```
 
 ### Navigation Structure
@@ -139,10 +141,8 @@ export const navigation = [
     id: 'your-category',
     label: 'Your Category',
     icon: YourIcon,
-    children: [
-      { id: 'article-1', label: 'Article 1', file: 'category/article-1.md' }
-    ]
-  }
+    children: [{ id: 'article-1', label: 'Article 1', file: 'category/article-1.md' }],
+  },
 ];
 ```
 
@@ -205,7 +205,7 @@ pub-website/
 │   └── globals.css         # Global styles
 ├── components/             # React components
 │   ├── PubWebsite.tsx     # Main application
-│   ├── ArticleRenderer.tsx # Markdown renderer  
+│   ├── ArticleRenderer.tsx # Markdown renderer
 │   └── CodeBlock.tsx      # Code block component
 ├── lib/                   # Utilities and configuration
 │   ├── navigation.ts      # Site navigation
@@ -232,7 +232,7 @@ pub-website/
 # Linting
 npm run lint
 
-# Type checking  
+# Type checking
 npx tsc --noEmit
 
 # Testing (if you add tests)

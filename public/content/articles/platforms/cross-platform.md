@@ -1,13 +1,13 @@
 ---
-title: "Cross-Platform AI Development"
-description: "Build AI-powered applications that work seamlessly across web, mobile, and desktop platforms."
-author: "pub team"
-date: "2025-01-15"
-category: "platforms"
-tags: ["cross-platform", "react-native", "electron", "ai"]
-difficulty: "intermediate"
-estimatedTime: "25 min read"
-prerequisites: ["React knowledge", "Mobile development basics"]
+title: 'Cross-Platform AI Development'
+description: 'Build AI-powered applications that work seamlessly across web, mobile, and desktop platforms.'
+author: 'pub team'
+date: '2025-01-15'
+category: 'platforms'
+tags: ['cross-platform', 'react-native', 'electron', 'ai']
+difficulty: 'intermediate'
+estimatedTime: '25 min read'
+prerequisites: ['React knowledge', 'Mobile development basics']
 ---
 
 # Cross-Platform AI Development
@@ -22,7 +22,7 @@ A well-designed cross-platform AI app separates concerns:
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Web (React)   │    │ Mobile (RN)     │    │ Desktop (Electron) │
 ├─────────────────┤    ├─────────────────┤    ├─────────────────┤
-│  Shared UI Components & AI Logic        │    
+│  Shared UI Components & AI Logic        │
 ├─────────────────────────────────────────┤
 │  Platform Adapters (API, Storage)      │
 ├─────────────────────────────────────────┤
@@ -48,13 +48,13 @@ export class AIService {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${this.apiKey}`
+        Authorization: `Bearer ${this.apiKey}`,
       },
       body: JSON.stringify({
         model: this.model,
         messages,
-        ...options
-      })
+        ...options,
+      }),
     });
 
     if (!response.ok) {
@@ -70,12 +70,12 @@ export class AIService {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${this.apiKey}`
+        Authorization: `Bearer ${this.apiKey}`,
       },
       body: JSON.stringify({
         model: 'text-embedding-ada-002',
-        input: text
-      })
+        input: text,
+      }),
     });
 
     const data = await response.json();
@@ -98,14 +98,14 @@ const AIChat = () => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  
+
   const aiService = new AIService({
-    apiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY
+    apiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY,
   });
 
   const sendMessage = async () => {
     if (!input.trim()) return;
-    
+
     const userMessage = { role: 'user', content: input };
     const newMessages = [...messages, userMessage];
     setMessages(newMessages);
@@ -117,10 +117,13 @@ const AIChat = () => {
       setMessages([...newMessages, { role: 'assistant', content: response }]);
     } catch (error) {
       console.error('AI Error:', error);
-      setMessages([...newMessages, { 
-        role: 'assistant', 
-        content: 'Sorry, I encountered an error. Please try again.' 
-      }]);
+      setMessages([
+        ...newMessages,
+        {
+          role: 'assistant',
+          content: 'Sorry, I encountered an error. Please try again.',
+        },
+      ]);
     } finally {
       setLoading(false);
     }
@@ -130,16 +133,19 @@ const AIChat = () => {
     <View style={styles.container}>
       <ScrollView style={styles.messagesContainer}>
         {messages.map((message, index) => (
-          <View key={index} style={[
-            styles.message,
-            message.role === 'user' ? styles.userMessage : styles.aiMessage
-          ]}>
+          <View
+            key={index}
+            style={[
+              styles.message,
+              message.role === 'user' ? styles.userMessage : styles.aiMessage,
+            ]}
+          >
             <Text style={styles.messageText}>{message.content}</Text>
           </View>
         ))}
         {loading && <Text style={styles.loading}>AI is typing...</Text>}
       </ScrollView>
-      
+
       <View style={styles.inputContainer}>
         <TextInput
           style={styles.textInput}
@@ -149,11 +155,7 @@ const AIChat = () => {
           multiline
           maxHeight={100}
         />
-        <TouchableOpacity 
-          style={styles.sendButton} 
-          onPress={sendMessage}
-          disabled={loading}
-        >
+        <TouchableOpacity style={styles.sendButton} onPress={sendMessage} disabled={loading}>
           <Text style={styles.sendButtonText}>Send</Text>
         </TouchableOpacity>
       </View>
@@ -242,8 +244,8 @@ function createWindow() {
     height: 800,
     webPreferences: {
       nodeIntegration: true,
-      contextIsolation: false
-    }
+      contextIsolation: false,
+    },
   });
 
   mainWindow.loadFile('desktop/index.html');
@@ -255,9 +257,9 @@ app.whenReady().then(createWindow);
 ipcMain.handle('ai-request', async (event, { messages, options }) => {
   try {
     const aiService = new AIService({
-      apiKey: process.env.OPENAI_API_KEY
+      apiKey: process.env.OPENAI_API_KEY,
     });
-    
+
     const response = await aiService.generateResponse(messages, options);
     return { success: true, data: response };
   } catch (error) {
@@ -282,48 +284,48 @@ export const useAIStore = create(
       messages: [],
       loading: false,
       error: null,
-      
-      addMessage: (message) => 
-        set((state) => ({ 
-          messages: [...state.messages, message] 
+
+      addMessage: message =>
+        set(state => ({
+          messages: [...state.messages, message],
         })),
-      
-      setLoading: (loading) => set({ loading }),
-      
-      setError: (error) => set({ error }),
-      
+
+      setLoading: loading => set({ loading }),
+
+      setError: error => set({ error }),
+
       sendMessage: async (content, apiKey) => {
         const { messages } = get();
         const userMessage = { role: 'user', content };
-        
-        set((state) => ({ 
+
+        set(state => ({
           messages: [...state.messages, userMessage],
           loading: true,
-          error: null
+          error: null,
         }));
 
         try {
           const aiService = new AIService({ apiKey });
-          const response = await aiService.generateResponse([
-            ...messages,
-            userMessage
-          ]);
-          
-          set((state) => ({
-            messages: [...state.messages, { 
-              role: 'assistant', 
-              content: response 
-            }],
-            loading: false
+          const response = await aiService.generateResponse([...messages, userMessage]);
+
+          set(state => ({
+            messages: [
+              ...state.messages,
+              {
+                role: 'assistant',
+                content: response,
+              },
+            ],
+            loading: false,
           }));
         } catch (error) {
-          set({ 
+          set({
             error: error.message,
-            loading: false
+            loading: false,
           });
         }
       },
-      
+
       clearMessages: () => set({ messages: [] }),
     }),
     {
@@ -350,7 +352,7 @@ export const getPlatform = () => {
 
 export const getStorageAdapter = () => {
   const platform = getPlatform();
-  
+
   switch (platform) {
     case 'electron':
       return require('electron-store');
@@ -359,25 +361,25 @@ export const getStorageAdapter = () => {
     default:
       return {
         setItem: (key, value) => localStorage.setItem(key, value),
-        getItem: (key) => localStorage.getItem(key),
-        removeItem: (key) => localStorage.removeItem(key),
+        getItem: key => localStorage.getItem(key),
+        removeItem: key => localStorage.removeItem(key),
       };
   }
 };
 
 export const getNetworkAdapter = () => {
   const platform = getPlatform();
-  
+
   if (platform === 'react-native') {
     return require('@react-native-community/netinfo');
   }
-  
+
   return {
-    addEventListener: (callback) => {
+    addEventListener: callback => {
       window.addEventListener('online', () => callback(true));
       window.addEventListener('offline', () => callback(false));
     },
-    isConnected: () => navigator.onLine
+    isConnected: () => navigator.onLine,
   };
 };
 ```
@@ -400,18 +402,16 @@ describe('AIService', () => {
 
   test('should generate response successfully', async () => {
     const mockResponse = {
-      choices: [{ message: { content: 'Test response' } }]
+      choices: [{ message: { content: 'Test response' } }],
     };
-    
+
     fetch.mockResolvedValueOnce({
       ok: true,
       json: async () => mockResponse,
     });
 
     const aiService = new AIService({ apiKey: 'test-key' });
-    const response = await aiService.generateResponse([
-      { role: 'user', content: 'Hello' }
-    ]);
+    const response = await aiService.generateResponse([{ role: 'user', content: 'Hello' }]);
 
     expect(response).toBe('Test response');
     expect(fetch).toHaveBeenCalledWith(
@@ -419,8 +419,8 @@ describe('AIService', () => {
       expect.objectContaining({
         method: 'POST',
         headers: expect.objectContaining({
-          'Authorization': 'Bearer test-key'
-        })
+          Authorization: 'Bearer test-key',
+        }),
       })
     );
   });
@@ -432,10 +432,10 @@ describe('AIService', () => {
     });
 
     const aiService = new AIService({ apiKey: 'invalid-key' });
-    
-    await expect(
-      aiService.generateResponse([{ role: 'user', content: 'Hello' }])
-    ).rejects.toThrow('AI Service Error: 401');
+
+    await expect(aiService.generateResponse([{ role: 'user', content: 'Hello' }])).rejects.toThrow(
+      'AI Service Error: 401'
+    );
   });
 });
 ```
@@ -451,11 +451,11 @@ Deploy to multiple platforms efficiently:
     "build:mobile": "expo build:android && expo build:ios",
     "build:desktop": "electron-builder",
     "build:all": "npm run build:web && npm run build:mobile && npm run build:desktop",
-    
+
     "dev:web": "next dev",
     "dev:mobile": "expo start",
     "dev:desktop": "electron .",
-    
+
     "test:cross-platform": "jest --projects web mobile desktop"
   }
 }

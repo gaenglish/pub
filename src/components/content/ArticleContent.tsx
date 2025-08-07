@@ -7,8 +7,8 @@ import LoadingState from './LoadingState';
 import { CategoryLandingPage } from '@/lib/categoryLandingPages';
 
 interface Article {
-  metadata: { 
-    title: string; 
+  metadata: {
+    title: string;
     description?: string;
   };
   content: string;
@@ -27,7 +27,7 @@ const ArticleContent: React.FC<ArticleContentProps> = ({
   currentArticle,
   loading,
   showCategoryLanding,
-  onArticleSelect
+  onArticleSelect,
 }) => {
   const { currentTheme } = useTheme();
   if (activeSection === 'home') {
@@ -63,12 +63,14 @@ const ArticleContent: React.FC<ArticleContentProps> = ({
   return (
     <div style={{ padding: '40px', maxWidth: '1000px', margin: '0 auto' }}>
       <div style={{ textAlign: 'center', padding: '100px 40px' }}>
-        <h2 style={{
-          fontSize: '28px',
-          fontWeight: '600',
-          marginBottom: '15px',
-          color: currentTheme.text
-        }}>
+        <h2
+          style={{
+            fontSize: '28px',
+            fontWeight: '600',
+            marginBottom: '15px',
+            color: currentTheme.text,
+          }}
+        >
           Coming Soon
         </h2>
         <p style={{ color: currentTheme.textSecondary }}>

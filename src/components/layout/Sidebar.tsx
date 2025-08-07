@@ -22,7 +22,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   isTablet,
   navigationLoading,
   onSectionChange,
-  onSidebarClose
+  onSidebarClose,
 }) => {
   const { currentTheme } = useTheme();
 
@@ -34,35 +34,40 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <aside style={{
-      width: '280px',
-      backgroundColor: currentTheme.bgSecondary,
-      borderRight: `1px solid ${currentTheme.border}`,
-      padding: '30px 0',
-      position: isTablet ? 'absolute' : 'fixed',
-      left: isTablet && !sidebarOpen ? '-280px' : '0',
-      top: '60px',
-      bottom: '0',
-      overflowY: 'auto',
-      transition: 'left 0.3s ease',
-      zIndex: 999
-    }}>
+    <aside
+      style={{
+        width: '280px',
+        backgroundColor: currentTheme.bgSecondary,
+        borderRight: `1px solid ${currentTheme.border}`,
+        padding: '30px 0',
+        position: isTablet ? 'absolute' : 'fixed',
+        left: isTablet && !sidebarOpen ? '-280px' : '0',
+        top: '60px',
+        bottom: '0',
+        overflowY: 'auto',
+        transition: 'left 0.3s ease',
+        zIndex: 999,
+      }}
+    >
       <nav style={{ padding: '0 20px' }}>
         {navigationLoading ? (
-          <div style={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            padding: '40px 20px',
-            color: currentTheme.textSecondary
-          }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              padding: '40px 20px',
+              color: currentTheme.textSecondary,
+            }}
+          >
             Loading navigation...
           </div>
         ) : (
           navigation.map((item: NavigationItem) => (
             <div key={item.id} style={{ marginBottom: '8px' }}>
               {item.id === 'home' ? (
-                <Link href="/" 
+                <Link
+                  href="/"
                   onClick={() => handleNavClick(item.id)}
                   style={{
                     display: 'flex',
@@ -72,13 +77,14 @@ const Sidebar: React.FC<SidebarProps> = ({
                     padding: '12px 16px',
                     background: activeSection === item.id ? `${currentTheme.accent}20` : 'none',
                     border: 'none',
-                    color: activeSection === item.id ? currentTheme.accent : currentTheme.textSecondary,
+                    color:
+                      activeSection === item.id ? currentTheme.accent : currentTheme.textSecondary,
                     textAlign: 'left',
                     cursor: 'pointer',
                     borderRadius: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    textDecoration: 'none'
+                    textDecoration: 'none',
                   }}
                 >
                   {item.icon && <item.icon size={16} />}
@@ -96,13 +102,14 @@ const Sidebar: React.FC<SidebarProps> = ({
                     padding: '12px 16px',
                     background: activeSection === item.id ? `${currentTheme.accent}20` : 'none',
                     border: 'none',
-                    color: activeSection === item.id ? currentTheme.accent : currentTheme.textSecondary,
+                    color:
+                      activeSection === item.id ? currentTheme.accent : currentTheme.textSecondary,
                     textAlign: 'left',
                     cursor: 'pointer',
                     borderRadius: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    textDecoration: 'none'
+                    textDecoration: 'none',
                   }}
                 >
                   {item.icon && <item.icon size={16} />}
@@ -111,7 +118,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               )}
               {item.children && (
                 <div style={{ marginLeft: '28px', marginTop: '4px' }}>
-                  {item.children.map((child) => (
+                  {item.children.map(child => (
                     <Link
                       key={child.id}
                       href={`/articles/${child.id}`}
@@ -120,15 +127,17 @@ const Sidebar: React.FC<SidebarProps> = ({
                         display: 'block',
                         width: '100%',
                         padding: '8px 16px',
-                        background: activeSection === child.id ? `${currentTheme.accent}20` : 'none',
+                        background:
+                          activeSection === child.id ? `${currentTheme.accent}20` : 'none',
                         border: 'none',
-                        color: activeSection === child.id ? currentTheme.accent : currentTheme.textMuted,
+                        color:
+                          activeSection === child.id ? currentTheme.accent : currentTheme.textMuted,
                         textAlign: 'left',
                         cursor: 'pointer',
                         borderRadius: '6px',
                         fontSize: '13px',
                         marginBottom: '2px',
-                        textDecoration: 'none'
+                        textDecoration: 'none',
                       }}
                     >
                       {child.label}

@@ -49,7 +49,7 @@ try {
     codeContext: getRelevantCodeSnippet(),
     stackTrace: error.stack
   });
-  
+
   console.log('AI Analysis:', analysis.explanation);
   console.log('Suggested Fixes:', analysis.suggestions);
 }
@@ -66,8 +66,8 @@ const errorExplanation = await debugger.explainError(
   'TypeError: Cannot read property 'map' of undefined'
 );
 
-// Result: "You're trying to call the 'map' method on a variable that is undefined. 
-// This often happens when you expect an array but the data hasn't loaded yet or 
+// Result: "You're trying to call the 'map' method on a variable that is undefined.
+// This often happens when you expect an array but the data hasn't loaded yet or
 // the API returned a different structure than expected."
 ```
 
@@ -86,8 +86,8 @@ function processData(data) {
 }
 `);
 
-// Result: "Potential issue: This function will throw an error if any object in 
-// 'data' doesn't have a 'value' property. Consider adding a check or using 
+// Result: "Potential issue: This function will throw an error if any object in
+// 'data' doesn't have a 'value' property. Consider adding a check or using
 // optional chaining: data[i]?.value"
 ```
 

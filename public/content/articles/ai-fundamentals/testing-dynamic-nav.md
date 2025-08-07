@@ -1,12 +1,12 @@
 ---
-title: "Testing Dynamic Navigation"
-description: "This article tests if the dynamic navigation system is working correctly."
-author: "Claude Code"
-date: "2025-01-15"
-category: "other"
-tags: ["test", "navigation", "dynamic"]
-difficulty: "beginner"
-estimatedTime: "2 min read"
+title: 'Testing Dynamic Navigation'
+description: 'This article tests if the dynamic navigation system is working correctly.'
+author: 'Claude Code'
+date: '2025-01-15'
+category: 'other'
+tags: ['test', 'navigation', 'dynamic']
+difficulty: 'beginner'
+estimatedTime: '2 min read'
 ---
 
 # Testing Dynamic Navigation

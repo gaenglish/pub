@@ -39,13 +39,13 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
       setIsMobile(window.innerWidth <= 768);
       setIsTablet(window.innerWidth <= 1024);
     };
-    
+
     // Set initial values
     handleResize();
-    
+
     // Add event listener
     window.addEventListener('resize', handleResize);
-    
+
     // Clean up
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -55,7 +55,7 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
     if (activeSection !== 'home') {
       // Check if this is a category landing page
       const isCategoryLanding = categoryLandingPages.hasOwnProperty(activeSection);
-      
+
       if (isCategoryLanding) {
         setShowCategoryLanding(true);
         setCurrentArticle(null);
@@ -101,7 +101,7 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
       console.error('Failed to load article:', error);
       setCurrentArticle({
         metadata: { title: 'Article Not Found', description: 'This article is coming soon!' },
-        content: '# Coming Soon\n\nThis section is under construction. Check back soon!'
+        content: '# Coming Soon\n\nThis section is under construction. Check back soon!',
       });
     } finally {
       setLoading(false);
@@ -121,10 +121,7 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
         onSectionChange={handleSectionChange}
       >
         {activeSection === 'home' ? (
-          <HomePage 
-            isMobile={isMobile} 
-            onSectionChange={handleSectionChange} 
-          />
+          <HomePage isMobile={isMobile} onSectionChange={handleSectionChange} />
         ) : (
           <ArticleContent
             activeSection={activeSection}

@@ -36,7 +36,7 @@ const CodeCopyButton: React.FC<CodeCopyButtonProps> = ({ code, id, currentTheme 
         justifyContent: 'center',
         padding: '4px',
         borderRadius: '4px',
-        transition: 'color 0.2s'
+        transition: 'color 0.2s',
       }}
     >
       {copied ? <Check size={16} /> : <Copy size={16} />}

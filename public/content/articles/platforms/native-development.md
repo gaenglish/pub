@@ -58,7 +58,7 @@ Modern iOS development offers two UI frameworks:
 class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+
         let label = UILabel()
         label.text = "Hello, Native iOS!"
         label.frame = CGRect(x: 100, y: 100, width: 200, height: 50)
@@ -151,7 +151,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let contentView = NSHostingView(rootView: ContentView())
-        
+
         window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 480, height: 300),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
@@ -190,9 +190,9 @@ namespace NativeWindowsApp
 //         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 //         Title="Native Windows App" Height="350" Width="525">
 //     <Grid>
-//         <TextBlock Text="Hello, Native Windows!" 
-//                   HorizontalAlignment="Center" 
-//                   VerticalAlignment="Center" 
+//         <TextBlock Text="Hello, Native Windows!"
+//                   HorizontalAlignment="Center"
+//                   VerticalAlignment="Center"
 //                   FontSize="24"/>
 //     </Grid>
 // </Window>
@@ -223,7 +223,7 @@ class NativeFeature: NSObject {
         // Native iOS code here
         callback(["Operation completed successfully"])
     }
-    
+
     @objc
     static func requiresMainQueueSetup() -> Bool {
         return false
