@@ -9,7 +9,15 @@ import CodeBlock from './CodeBlock';
 import { generateNavigation, NavigationItem } from '@/lib/navigation';
 
 export default function PubWebsite() {
-    const [darkMode, setDarkMode] = useState(true);
+    const [darkMode, setDarkMode] = useState(() => {
+        // Check if localStorage is available (client-side)
+        if (typeof window !== 'undefined') {
+            const savedMode = localStorage.getItem('darkMode');
+            // Return saved preference or default to true if not found
+            return savedMode !== null ? savedMode === 'true' : true;
+        }
+        return true; // Default to dark mode on server-side rendering
+    });
     const [activeSection, setActiveSection] = useState('home');
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [copiedCode, setCopiedCode] = useState<string | null>(null);
@@ -22,7 +30,14 @@ export default function PubWebsite() {
     const [navigation, setNavigation] = useState<NavigationItem[]>([]);
     const [navigationLoading, setNavigationLoading] = useState(true);
 
-    const toggleTheme = () => setDarkMode(!darkMode);
+    const toggleTheme = () => {
+        const newMode = !darkMode;
+        setDarkMode(newMode);
+        // Save preference to localStorage
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('darkMode', String(newMode));
+        }
+    };
 
     const copyCode = (code: string, id: string) => {
         navigator.clipboard.writeText(code);
