@@ -1,5 +1,5 @@
 // lib/navigationConfig.ts
-import { Book, Code, Zap, Users, FileText, Settings, Globe } from 'lucide-react';
+import {Book, Code, Zap, Users, FileText, Settings, Globe, BookMarked} from 'lucide-react';
 
 export interface CategoryConfig {
     id: string;
@@ -43,6 +43,13 @@ export const categoryConfigs: Record<string, CategoryConfig> = {
         id: 'community',
         label: 'Community',
         icon: Users,
+        order: 5,
+        description: 'Community resources and guides'
+    },
+    'other': {
+        id: 'other',
+        label: 'Other',
+        icon: BookMarked,
         order: 5,
         description: 'Community resources and guides'
     },
