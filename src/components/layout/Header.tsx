@@ -75,7 +75,7 @@ const Header: React.FC<HeaderProps> = ({
           </Link>
         </div>
 
-        <SearchBar />
+        <SearchBar onArticleSelect={onSectionChange} />
 
         <div>
           <ThemeToggle />
