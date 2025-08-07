@@ -2,11 +2,12 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, Moon, Sun, Play, Copy, Check, Menu, X, ChevronRight, Book, Code, Zap, Users, Star, ArrowRight } from 'lucide-react';
+import { Search, Moon, Sun, Play, Copy, Check, Menu, X, ChevronRight, Book, Code, Zap, Users, Star, ArrowRight, FileText } from 'lucide-react';
 import { loadArticle } from '@/lib/articleLoader';
 import ArticleRenderer from './ArticleRenderer';
 import CodeBlock from './CodeBlock';
 import { generateNavigation, NavigationItem } from '@/lib/navigation';
+import { searchArticles, SearchResult } from '@/lib/searchUtils';
 
 export default function PubWebsite() {
     const [darkMode, setDarkMode] = useState(() => {
@@ -22,6 +23,10 @@ export default function PubWebsite() {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [copiedCode, setCopiedCode] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
+    const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+    const [isSearching, setIsSearching] = useState(false);
+    const [showSearchResults, setShowSearchResults] = useState(false);
+    const searchContainerRef = React.useRef<HTMLDivElement>(null);
     const [currentArticle, setCurrentArticle] = useState<{
         metadata: { title: string; description?: string };
         content: string;
@@ -52,7 +57,50 @@ export default function PubWebsite() {
         } else {
             setCurrentArticle(null);
         }
+        // Hide search results when changing sections
+        setShowSearchResults(false);
     }, [activeSection]);
+    
+    // Handle search functionality
+    useEffect(() => {
+        const delayDebounceFn = setTimeout(async () => {
+            if (searchQuery.trim().length >= 2) {
+                setIsSearching(true);
+                setShowSearchResults(true);
+                try {
+                    const results = await searchArticles(searchQuery);
+                    setSearchResults(results);
+                } catch (error) {
+                    console.error('Search failed:', error);
+                    setSearchResults([]);
+                } finally {
+                    setIsSearching(false);
+                }
+            } else {
+                setShowSearchResults(false);
+                setSearchResults([]);
+            }
+        }, 300);
+
+        return () => clearTimeout(delayDebounceFn);
+    }, [searchQuery]);
+    
+    // Handle click outside to close search results
+    useEffect(() => {
+        function handleClickOutside(event: MouseEvent) {
+            if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
+                setShowSearchResults(false);
+            }
+        }
+        
+        // Add event listener
+        document.addEventListener('mousedown', handleClickOutside);
+        
+        // Clean up
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
     
     // Handle responsive behavior after hydration
     const [isMobile, setIsMobile] = useState(false);
@@ -440,7 +488,9 @@ export default function PubWebsite() {
                         </div>
                     </div>
 
-                    <div style={{
+                    <div 
+                        ref={searchContainerRef}
+                        style={{
                         flex: 1,
                         maxWidth: '500px',
                         margin: '0 40px',
@@ -465,11 +515,110 @@ export default function PubWebsite() {
                                 padding: '10px 12px 10px 40px',
                                 backgroundColor: currentTheme.bg,
                                 border: `1px solid ${currentTheme.border}`,
-                                borderRadius: '8px',
+                                borderRadius: showSearchResults ? '8px 8px 0 0' : '8px',
                                 color: currentTheme.text,
                                 fontSize: '14px'
                             }}
                         />
+                        
+                        {/* Search Results Dropdown */}
+                        {showSearchResults && (
+                            <div style={{
+                                position: 'absolute',
+                                top: '100%',
+                                left: 0,
+                                right: 0,
+                                backgroundColor: currentTheme.bg,
+                                border: `1px solid ${currentTheme.border}`,
+                                borderTop: 'none',
+                                borderRadius: '0 0 8px 8px',
+                                maxHeight: '400px',
+                                overflowY: 'auto',
+                                zIndex: 1001,
+                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)'
+                            }}>
+                                {isSearching ? (
+                                    <div style={{ padding: '15px', textAlign: 'center', color: currentTheme.textSecondary }}>
+                                        Searching...
+                                    </div>
+                                ) : searchResults.length === 0 ? (
+                                    <div style={{ padding: '15px', textAlign: 'center', color: currentTheme.textSecondary }}>
+                                        No results found
+                                    </div>
+                                ) : (
+                                    <div>
+                                        {searchResults.map((result, index) => (
+                                            <div 
+                                                key={result.id}
+                                                onClick={() => {
+                                                    setActiveSection(result.id);
+                                                    setSearchQuery('');
+                                                }}
+                                                style={{
+                                                    padding: '12px 15px',
+                                                    borderBottom: index < searchResults.length - 1 ? `1px solid ${currentTheme.border}` : 'none',
+                                                    cursor: 'pointer',
+                                                    transition: 'background-color 0.2s',
+                                                    backgroundColor: currentTheme.bg,
+                                                    ':hover': {
+                                                        backgroundColor: currentTheme.bgSecondary
+                                                    }
+                                                }}
+                                                onMouseEnter={(e) => {
+                                                    e.currentTarget.style.backgroundColor = currentTheme.bgSecondary;
+                                                }}
+                                                onMouseLeave={(e) => {
+                                                    e.currentTarget.style.backgroundColor = currentTheme.bg;
+                                                }}
+                                            >
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                                                    <FileText size={16} style={{ color: currentTheme.accent }} />
+                                                    <div style={{ 
+                                                        fontWeight: '600', 
+                                                        color: currentTheme.text,
+                                                        fontSize: '14px'
+                                                    }}>
+                                                        {result.title}
+                                                    </div>
+                                                </div>
+                                                
+                                                {result.description && (
+                                                    <div style={{ 
+                                                        fontSize: '12px', 
+                                                        color: currentTheme.textSecondary,
+                                                        marginBottom: '6px',
+                                                        marginLeft: '24px'
+                                                    }}>
+                                                        {result.description}
+                                                    </div>
+                                                )}
+                                                
+                                                <div style={{ 
+                                                    fontSize: '12px', 
+                                                    color: currentTheme.textMuted,
+                                                    marginLeft: '24px'
+                                                }}>
+                                                    {result.excerpt.replace(/\.\.\./g, '…')}
+                                                </div>
+                                                
+                                                <div style={{
+                                                    display: 'inline-block',
+                                                    fontSize: '11px',
+                                                    padding: '2px 6px',
+                                                    backgroundColor: `${currentTheme.accent}20`,
+                                                    color: currentTheme.accent,
+                                                    borderRadius: '4px',
+                                                    marginTop: '8px',
+                                                    marginLeft: '24px'
+                                                }}>
+                                                    {result.category}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     <div>
