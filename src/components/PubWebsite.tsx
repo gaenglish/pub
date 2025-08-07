@@ -8,8 +8,17 @@ import ArticleRenderer from './ArticleRenderer';
 import CodeBlock from './CodeBlock';
 import { generateNavigation, NavigationItem } from '@/lib/navigation';
 import { searchArticles, SearchResult } from '@/lib/searchUtils';
+import Link from 'next/link';
 
-export default function PubWebsite() {
+interface PubWebsiteProps {
+    initialSection?: string;
+    initialArticle?: {
+        metadata: { title: string; description?: string };
+        content: string;
+    } | null;
+}
+
+export default function PubWebsite({ initialSection, initialArticle }: PubWebsiteProps = {}) {
     const [darkMode, setDarkMode] = useState(() => {
         // Check if localStorage is available (client-side)
         if (typeof window !== 'undefined') {
@@ -19,7 +28,7 @@ export default function PubWebsite() {
         }
         return true; // Default to dark mode on server-side rendering
     });
-    const [activeSection, setActiveSection] = useState('home');
+    const [activeSection, setActiveSection] = useState(initialSection || 'home');
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [copiedCode, setCopiedCode] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
@@ -30,7 +39,7 @@ export default function PubWebsite() {
     const [currentArticle, setCurrentArticle] = useState<{
         metadata: { title: string; description?: string };
         content: string;
-    } | null>(null);
+    } | null>(initialArticle || null);
     const [loading, setLoading] = useState(false);
     const [navigation, setNavigation] = useState<NavigationItem[]>([]);
     const [navigationLoading, setNavigationLoading] = useState(true);
@@ -53,13 +62,18 @@ export default function PubWebsite() {
     // Load article when section changes
     useEffect(() => {
         if (activeSection !== 'home') {
-            loadArticleContent(activeSection);
+            // If we're on initial render and have initialArticle, don't reload
+            if (initialArticle && activeSection === initialSection) {
+                // Article is already set in state from initialArticle
+            } else {
+                loadArticleContent(activeSection);
+            }
         } else {
             setCurrentArticle(null);
         }
         // Hide search results when changing sections
         setShowSearchResults(false);
-    }, [activeSection]);
+    }, [activeSection, initialArticle, initialSection]);
     
     // Handle search functionality
     useEffect(() => {
@@ -474,18 +488,20 @@ export default function PubWebsite() {
                         >
                             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
                         </button>
-                        <div
+                        <Link
+                            href="/"
                             onClick={() => setActiveSection('home')}
                             style={{
                                 fontSize: '24px',
                                 fontWeight: '700',
                                 fontFamily: 'JetBrains Mono, monospace',
                                 color: currentTheme.accent,
-                                cursor: 'pointer'
+                                cursor: 'pointer',
+                                textDecoration: 'none'
                             }}
                         >
                             pub
-                        </div>
+                        </Link>
                     </div>
 
                     <div 
@@ -668,35 +684,66 @@ export default function PubWebsite() {
                         ) : (
                             navigation.map((item: NavigationItem) => (
                             <div key={item.id} style={{ marginBottom: '8px' }}>
-                                <button
-                                    onClick={() => {
-                                        setActiveSection(item.id);
-                                        setSidebarOpen(false);
-                                    }}
-                                    style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '12px',
-                                        width: '100%',
-                                        padding: '12px 16px',
-                                        background: activeSection === item.id ? `${currentTheme.accent}20` : 'none',
-                                        border: 'none',
-                                        color: activeSection === item.id ? currentTheme.accent : currentTheme.textSecondary,
-                                        textAlign: 'left',
-                                        cursor: 'pointer',
-                                        borderRadius: '8px',
-                                        fontSize: '14px',
-                                        fontWeight: '500'
-                                    }}
-                                >
-                                    {item.icon && <item.icon size={16} />}
-                                    <span>{item.label}</span>
-                                </button>
+                                {item.id === 'home' ? (
+                                    <Link href="/" 
+                                        onClick={() => {
+                                            setActiveSection(item.id);
+                                            setSidebarOpen(false);
+                                        }}
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '12px',
+                                            width: '100%',
+                                            padding: '12px 16px',
+                                            background: activeSection === item.id ? `${currentTheme.accent}20` : 'none',
+                                            border: 'none',
+                                            color: activeSection === item.id ? currentTheme.accent : currentTheme.textSecondary,
+                                            textAlign: 'left',
+                                            cursor: 'pointer',
+                                            borderRadius: '8px',
+                                            fontSize: '14px',
+                                            fontWeight: '500',
+                                            textDecoration: 'none'
+                                        }}
+                                    >
+                                        {item.icon && <item.icon size={16} />}
+                                        <span>{item.label}</span>
+                                    </Link>
+                                ) : (
+                                    <Link
+                                        href={`/articles/${item.id}`}
+                                        onClick={() => {
+                                            setActiveSection(item.id);
+                                            setSidebarOpen(false);
+                                        }}
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '12px',
+                                            width: '100%',
+                                            padding: '12px 16px',
+                                            background: activeSection === item.id ? `${currentTheme.accent}20` : 'none',
+                                            border: 'none',
+                                            color: activeSection === item.id ? currentTheme.accent : currentTheme.textSecondary,
+                                            textAlign: 'left',
+                                            cursor: 'pointer',
+                                            borderRadius: '8px',
+                                            fontSize: '14px',
+                                            fontWeight: '500',
+                                            textDecoration: 'none'
+                                        }}
+                                    >
+                                        {item.icon && <item.icon size={16} />}
+                                        <span>{item.label}</span>
+                                    </Link>
+                                )}
                                 {item.children && (
                                     <div style={{ marginLeft: '28px', marginTop: '4px' }}>
                                         {item.children.map((child) => (
-                                            <button
+                                            <Link
                                                 key={child.id}
+                                                href={`/articles/${child.id}`}
                                                 onClick={() => {
                                                     setActiveSection(child.id);
                                                     setSidebarOpen(false);
@@ -712,11 +759,12 @@ export default function PubWebsite() {
                                                     cursor: 'pointer',
                                                     borderRadius: '6px',
                                                     fontSize: '13px',
-                                                    marginBottom: '2px'
+                                                    marginBottom: '2px',
+                                                    textDecoration: 'none'
                                                 }}
                                             >
                                                 {child.label}
-                                            </button>
+                                            </Link>
                                         ))}
                                     </div>
                                 )}

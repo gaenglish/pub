@@ -10,7 +10,7 @@ This document contains a comprehensive list of actionable improvement tasks for 
 [ ] Implement proper state management (Context API or Redux) for global state
 [ ] Separate UI components from data fetching logic using container/presenter pattern
 [ ] Create a proper error boundary system for graceful error handling
-[ ] Implement proper routing with dynamic routes for articles
+[x] Implement proper routing with dynamic routes for articles
 
 ## Component Improvements
 
@@ -66,7 +66,7 @@ This document contains a comprehensive list of actionable improvement tasks for 
 
 [ ] Improve mobile responsiveness and touch interactions
 [x] Add dark/light mode persistence using localStorage
-[ ] Implement proper navigation history and back button support
+[x] Implement proper navigation history and back button support
 [ ] Create better visual feedback for user interactions
 [ ] Add keyboard shortcuts for common actions
 [ ] Implement proper form validation for search and other inputs

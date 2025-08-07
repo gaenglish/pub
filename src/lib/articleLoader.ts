@@ -77,14 +77,42 @@ export const loadArticle = async (sectionId: string): Promise<Article> => {
         return articleCache.get(sectionId);
     }
 
-    // Get dynamic navigation and find article file path
-    const navigation = await generateNavigation();
-    const articlePath = findArticlePath(sectionId, navigation);
-    if (!articlePath) {
-        throw new Error(`Article not found: ${sectionId}`);
-    }
-
     try {
+        // Get dynamic navigation and find article file path
+        const navigation = await generateNavigation();
+        
+        // Handle both slug format and section ID format
+        let articlePath;
+        
+        // If the sectionId contains hyphens but no slashes, it might be a slug
+        if (sectionId.includes('-') && !sectionId.includes('/')) {
+            // Try to convert slug format to section ID format
+            // For example: 'ai-fundamentals-llm-integration' to 'ai-fundamentals/llm-integration'
+            const parts = sectionId.split('-');
+            
+            // Try different combinations to find a matching article
+            for (let i = 1; i < parts.length; i++) {
+                const potentialSectionId = parts.slice(0, i).join('-') + '/' + parts.slice(i).join('-');
+                const path = findArticlePath(potentialSectionId, navigation);
+                if (path) {
+                    articlePath = path;
+                    break;
+                }
+            }
+            
+            // If we still don't have a path, try the original sectionId
+            if (!articlePath) {
+                articlePath = findArticlePath(sectionId, navigation);
+            }
+        } else {
+            // Use the original section ID format
+            articlePath = findArticlePath(sectionId, navigation);
+        }
+        
+        if (!articlePath) {
+            throw new Error(`Article not found: ${sectionId}`);
+        }
+
         // In Next.js, we'll dynamically import the markdown files
         const response = await fetch(`/content/articles/${articlePath}`);
         if (!response.ok) {
