@@ -6,7 +6,7 @@ import { Search, Moon, Sun, Play, Copy, Check, Menu, X, ChevronRight, Book, Code
 import { loadArticle } from '@/lib/articleLoader';
 import ArticleRenderer from './ArticleRenderer';
 import CodeBlock from './CodeBlock';
-import { navigation } from '@/lib/navigation';
+import { generateNavigation, NavigationItem } from '@/lib/navigation';
 
 export default function PubWebsite() {
     const [darkMode, setDarkMode] = useState(true);
@@ -14,8 +14,13 @@ export default function PubWebsite() {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [copiedCode, setCopiedCode] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
-    const [currentArticle, setCurrentArticle] = useState<any>(null);
+    const [currentArticle, setCurrentArticle] = useState<{
+        metadata: { title: string; description?: string };
+        content: string;
+    } | null>(null);
     const [loading, setLoading] = useState(false);
+    const [navigation, setNavigation] = useState<NavigationItem[]>([]);
+    const [navigationLoading, setNavigationLoading] = useState(true);
 
     const toggleTheme = () => setDarkMode(!darkMode);
 
@@ -52,6 +57,24 @@ export default function PubWebsite() {
         
         // Clean up
         return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    // Load dynamic navigation
+    useEffect(() => {
+        const loadNavigation = async () => {
+            try {
+                const nav = await generateNavigation();
+                setNavigation(nav);
+            } catch (error) {
+                console.error('Failed to load navigation:', error);
+                // Fallback to minimal navigation
+                setNavigation([{ id: 'home', label: 'Home', icon: Book }]);
+            } finally {
+                setNavigationLoading(false);
+            }
+        };
+
+        loadNavigation();
     }, []);
 
     const loadArticleContent = async (sectionId: string) => {
@@ -468,7 +491,18 @@ export default function PubWebsite() {
                     zIndex: 999
                 }}>
                     <nav style={{ padding: '0 20px' }}>
-                        {navigation.map((item: any) => (
+                        {navigationLoading ? (
+                            <div style={{
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                padding: '40px 20px',
+                                color: currentTheme.textSecondary
+                            }}>
+                                Loading navigation...
+                            </div>
+                        ) : (
+                            navigation.map((item: NavigationItem) => (
                             <div key={item.id} style={{ marginBottom: '8px' }}>
                                 <button
                                     onClick={() => {
@@ -491,12 +525,12 @@ export default function PubWebsite() {
                                         fontWeight: '500'
                                     }}
                                 >
-                                    <item.icon size={16} />
+                                    {item.icon && <item.icon size={16} />}
                                     <span>{item.label}</span>
                                 </button>
                                 {item.children && (
                                     <div style={{ marginLeft: '28px', marginTop: '4px' }}>
-                                        {item.children.map((child: any) => (
+                                        {item.children.map((child) => (
                                             <button
                                                 key={child.id}
                                                 onClick={() => {
@@ -523,7 +557,8 @@ export default function PubWebsite() {
                                     </div>
                                 )}
                             </div>
-                        ))}
+                        ))
+                        )}
                     </nav>
                 </aside>
 

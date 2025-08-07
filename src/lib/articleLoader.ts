@@ -1,7 +1,7 @@
 // lib/articleLoader.ts
 import React from 'react';
 import matter from 'gray-matter';
-import { navigation } from './navigation';
+import { generateNavigation } from './navigation';
 
 // Define navigation item types
 interface NavigationItem {
@@ -77,7 +77,8 @@ export const loadArticle = async (sectionId: string): Promise<Article> => {
         return articleCache.get(sectionId);
     }
 
-    // Find article file path from navigation
+    // Get dynamic navigation and find article file path
+    const navigation = await generateNavigation();
     const articlePath = findArticlePath(sectionId, navigation);
     if (!articlePath) {
         throw new Error(`Article not found: ${sectionId}`);
