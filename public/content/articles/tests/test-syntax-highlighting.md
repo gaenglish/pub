@@ -3,7 +3,7 @@ title: Testing Syntax Highlighting
 description: This article demonstrates syntax highlighting for various programming languages
 author: Junie
 date: 2025-08-07
-category: documentation
+category: 'Tests'
 tags: [testing, code, syntax-highlighting]
 difficulty: beginner
 estimatedTime: 5 minutes
