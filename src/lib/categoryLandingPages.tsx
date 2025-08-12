@@ -309,7 +309,9 @@ export const CategoryLandingPage: React.FC<LandingPageProps> = ({
             justifyContent: 'center',
           }}
         >
-          <IconComponent size={40} color={currentTheme.accent} />
+          <div style={{ color: currentTheme.accent }}>
+            <IconComponent size={40} />
+          </div>
         </div>
         <div>
           <h1
@@ -377,7 +379,9 @@ export const CategoryLandingPage: React.FC<LandingPageProps> = ({
               gap: '10px',
             }}
           >
-            <IconComponent size={24} color={currentTheme.accent} />
+            <div style={{ color: currentTheme.accent }}>
+              <IconComponent size={24} />
+            </div>
             Key Topics
           </h2>
           <div

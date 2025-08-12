@@ -23,7 +23,7 @@ const Layout: React.FC<LayoutProps> = ({
 }) => {
   const { currentTheme } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
 
   // Handle responsive behavior after hydration

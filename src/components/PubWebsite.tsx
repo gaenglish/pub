@@ -31,7 +31,7 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
   const [loading, setLoading] = useState(false);
   const [showCategoryLanding, setShowCategoryLanding] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [isTablet, setIsTablet] = useState(false);
+  const [, setIsTablet] = useState(false);
 
   // Handle responsive behavior after hydration
   useEffect(() => {

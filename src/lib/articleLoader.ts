@@ -79,7 +79,7 @@ const findArticlePath = (sectionId: string, navItems: NavigationItem[]): string 
 export const loadArticle = async (sectionId: string): Promise<Article> => {
   // Check cache first
   if (articleCache.has(sectionId)) {
-    return articleCache.get(sectionId);
+    return articleCache.get(sectionId)!;
   }
 
   try {

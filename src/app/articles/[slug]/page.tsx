@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { loadArticle } from '@/lib/articleLoader';
-import ArticleRenderer from '@/components/ArticleRenderer';
 import PubWebsite from '@/components/PubWebsite';
 
 interface ArticleMetadata {

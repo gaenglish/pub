@@ -6,11 +6,10 @@ import { ThemeType } from '../theme/ThemeContext';
 
 interface CodeCopyButtonProps {
   code: string;
-  id: string;
   currentTheme: ThemeType;
 }
 
-const CodeCopyButton: React.FC<CodeCopyButtonProps> = ({ code, id, currentTheme }) => {
+const CodeCopyButton: React.FC<CodeCopyButtonProps> = ({ code, currentTheme }) => {
   const [copied, setCopied] = useState(false);
 
   const copyCode = () => {

@@ -6,6 +6,7 @@ import { ChevronRight, ArrowRight } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import CodeBlock from './CodeBlock';
+import { ThemeType } from './theme/ThemeContext';
 
 interface Article {
   metadata: {
@@ -24,14 +25,12 @@ interface Article {
 
 interface ArticleRendererProps {
   article: Article;
-  currentTheme: any;
-  activeSection: string;
+  currentTheme: ThemeType;
 }
 
 const ArticleRenderer: React.FC<ArticleRendererProps> = ({
   article,
   currentTheme,
-  activeSection,
 }) => {
   if (!article) {
     return (
@@ -260,7 +259,9 @@ const ArticleRenderer: React.FC<ArticleRendererProps> = ({
               </p>
             ),
             // Custom code block renderer
-            code: ({ node, inline, className, children, ...props }) => {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            code: (props: any) => {
+              const { inline, className, children } = props;
               const match = /language-(\w+)/.exec(className || '');
               const language = match ? match[1] : 'text';
 
@@ -269,7 +270,6 @@ const ArticleRenderer: React.FC<ArticleRendererProps> = ({
                   <CodeBlock
                     language={language}
                     runnable={language === 'javascript' || language === 'js'}
-                    id={`code-${Math.random().toString(36).substr(2, 9)}`}
                     currentTheme={currentTheme}
                   >
                     {String(children).replace(/\n$/, '')}

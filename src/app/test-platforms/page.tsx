@@ -3,8 +3,23 @@
 import React, { useEffect, useState } from 'react';
 import { loadArticle } from '@/lib/articleLoader';
 
+interface Article {
+  metadata: {
+    title: string;
+    description?: string;
+    author?: string;
+    date?: string;
+    category?: string;
+    tags?: string[];
+    difficulty?: 'beginner' | 'intermediate' | 'advanced';
+    estimatedTime?: string;
+    prerequisites?: string[];
+  };
+  content: string;
+}
+
 export default function TestPlatforms() {
-  const [article, setArticle] = useState<any>(null);
+  const [article, setArticle] = useState<Article | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -15,8 +30,8 @@ export default function TestPlatforms() {
         const result = await loadArticle('platforms');
         setArticle(result);
         setError(null);
-      } catch (err: any) {
-        setError(err.message || 'Unknown error');
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : 'Unknown error');
         setArticle(null);
       } finally {
         setLoading(false);

@@ -14,7 +14,6 @@ interface CodeBlockProps {
   children: string;
   language?: string;
   runnable?: boolean;
-  id: string;
   currentTheme: ThemeType;
 }
 
@@ -22,7 +21,6 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
   children,
   language = 'javascript',
   runnable = false,
-  id,
   currentTheme,
 }) => {
   const [isRunning, setIsRunning] = useState(false);

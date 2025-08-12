@@ -245,4 +245,4 @@ function formatCategoryName(categoryKey: string): string {
 
 // Legacy export for backward compatibility
 // This will be dynamically populated
-export let navigation: NavigationItem[] = [];
+export const navigation: NavigationItem[] = [];

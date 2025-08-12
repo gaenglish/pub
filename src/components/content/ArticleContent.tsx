@@ -47,7 +47,7 @@ const ArticleContent: React.FC<ArticleContentProps> = ({
   }
 
   if (loading) {
-    return <LoadingState currentTheme={currentTheme} />;
+    return <LoadingState />;
   }
 
   if (currentArticle) {
@@ -55,7 +55,6 @@ const ArticleContent: React.FC<ArticleContentProps> = ({
       <ArticleRenderer
         article={currentArticle}
         currentTheme={currentTheme}
-        activeSection={activeSection}
       />
     );
   }

@@ -1,6 +1,5 @@
 // lib/searchUtils.ts
 import matter from 'gray-matter';
-import { generateNavigation } from './navigation';
 
 // Get all article files from the articles directory
 async function getArticleFiles(): Promise<string[]> {
