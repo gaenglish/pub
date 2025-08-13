@@ -21,6 +21,14 @@ interface NavigationChild {
 // Cache loaded articles
 const articleCache = new Map<string, Article>();
 
+// Cache navigation for article loading to reduce regeneration
+let cachedNavigationForArticles: NavigationItem[] | null = null;
+
+// Function to clear navigation cache (can be called when navigation needs to be refreshed)
+export const clearNavigationCache = () => {
+  cachedNavigationForArticles = null;
+};
+
 interface ArticleMetadata {
   title: string;
   description?: string;
@@ -83,8 +91,11 @@ export const loadArticle = async (sectionId: string): Promise<Article> => {
   }
 
   try {
-    // Get dynamic navigation and find article file path
-    const navigation = await generateNavigation();
+    // Get dynamic navigation and find article file path (with caching)
+    if (!cachedNavigationForArticles) {
+      cachedNavigationForArticles = await generateNavigation();
+    }
+    const navigation = cachedNavigationForArticles;
 
     // Handle both slug format and section ID format
     let articlePath;

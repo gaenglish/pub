@@ -62,7 +62,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           >
             Loading navigation...
           </div>
-        ) : (
+        ) : navigation.length > 0 ? (
           navigation.map((item: NavigationItem) => (
             <div key={item.id} style={{ marginBottom: '8px' }}>
               {item.id === 'home' ? (
@@ -147,6 +147,18 @@ const Sidebar: React.FC<SidebarProps> = ({
               )}
             </div>
           ))
+        ) : (
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              padding: '40px 20px',
+              color: currentTheme.textSecondary,
+            }}
+          >
+            No navigation items
+          </div>
         )}
       </nav>
     </aside>

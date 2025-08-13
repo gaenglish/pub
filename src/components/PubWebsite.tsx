@@ -1,10 +1,10 @@
 // components/PubWebsite.tsx
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Book } from 'lucide-react';
 import { loadArticle } from '@/lib/articleLoader';
-import { generateNavigation, NavigationItem } from '@/lib/navigation';
+import { generateNavigation, NavigationItem, getCurrentNavigation } from '@/lib/navigation';
 import { categoryLandingPages } from '@/lib/categoryLandingPages';
 import { ThemeProvider } from './theme/ThemeContext';
 import Layout from './layout/Layout';
@@ -22,7 +22,10 @@ interface PubWebsiteProps {
 export default function PubWebsite({ initialSection, initialArticle }: PubWebsiteProps = {}) {
   // State management
   const [activeSection, setActiveSection] = useState(initialSection || 'home');
-  const [navigation, setNavigation] = useState<NavigationItem[]>([]);
+  const [navigation, setNavigation] = useState<NavigationItem[]>(() => {
+    // Initialize with current navigation if available to prevent flashing
+    return getCurrentNavigation() || [];
+  });
   const [navigationLoading, setNavigationLoading] = useState(true);
   const [currentArticle, setCurrentArticle] = useState<{
     metadata: { title: string; description?: string };
@@ -112,12 +115,20 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
     setActiveSection(sectionId);
   }, []);
 
+  // Memoize navigation to prevent unnecessary re-renders
+  const memoizedNavigation = useMemo(() => navigation, [navigation]);
+
+  // Stable loading state that doesn't cause flashing
+  const stableNavigationLoading = useMemo(() => {
+    return navigationLoading && navigation.length === 0;
+  }, [navigationLoading, navigation.length]);
+
   return (
     <ThemeProvider>
       <Layout
-        navigation={navigation}
+        navigation={memoizedNavigation}
         activeSection={activeSection}
-        navigationLoading={navigationLoading}
+        navigationLoading={stableNavigationLoading}
         onSectionChange={handleSectionChange}
       >
         {activeSection === 'home' ? (

@@ -35,9 +35,17 @@ interface ArticleMetadata {
 // Cache for navigation to avoid re-generating on every call
 let navigationCache: NavigationItem[] | null = null;
 let lastCacheTime = 0;
-const CACHE_TTL = 30000; // 30 seconds cache
+const CACHE_TTL = 600000; // 10 minutes cache (much longer for stability)
+
+// Global navigation state to prevent flashing
+let globalNavigationState: NavigationItem[] | null = null;
 
 // Generate navigation from filesystem
+// Get current navigation state synchronously (for preventing flashing)
+export function getCurrentNavigation(): NavigationItem[] | null {
+  return globalNavigationState;
+}
+
 export async function generateNavigation(): Promise<NavigationItem[]> {
   // Return cached navigation if still valid
   const now = Date.now();
@@ -169,6 +177,7 @@ export async function generateNavigation(): Promise<NavigationItem[]> {
 
     // Cache the result
     navigationCache = navigation;
+    globalNavigationState = navigation;
     lastCacheTime = now;
 
     return navigation;
