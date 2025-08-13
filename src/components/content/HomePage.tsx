@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { memo } from 'react';
 import { Star, ArrowRight, Code, Zap } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 
@@ -293,4 +293,4 @@ const HomePage: React.FC<HomePageProps> = ({ isMobile, onSectionChange }) => {
   );
 };
 
-export default HomePage;
+export default memo(HomePage);

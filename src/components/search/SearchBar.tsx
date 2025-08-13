@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, memo } from 'react';
 import { Search } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import { searchArticles, SearchResult } from '@/lib/searchUtils';
@@ -118,4 +118,4 @@ const SearchBar: React.FC<SearchBarProps> = ({ onArticleSelect }) => {
   );
 };
 
-export default SearchBar;
+export default memo(SearchBar);

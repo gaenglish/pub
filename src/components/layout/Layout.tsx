@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import { useTheme } from '../theme/ThemeContext';
 import Header from './Header';
 import Sidebar from './Sidebar';
@@ -43,6 +43,8 @@ const Layout: React.FC<LayoutProps> = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const handleSidebarClose = useCallback(() => setSidebarOpen(false), []);
+
   return (
     <div
       style={{
@@ -67,7 +69,7 @@ const Layout: React.FC<LayoutProps> = ({
           isTablet={isTablet}
           navigationLoading={navigationLoading}
           onSectionChange={onSectionChange}
-          onSidebarClose={() => setSidebarOpen(false)}
+          onSidebarClose={handleSidebarClose}
         />
 
         <main

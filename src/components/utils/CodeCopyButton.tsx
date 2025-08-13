@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { ThemeType } from '../theme/ThemeContext';
 
@@ -43,4 +43,4 @@ const CodeCopyButton: React.FC<CodeCopyButtonProps> = ({ code, currentTheme }) =
   );
 };
 
-export default CodeCopyButton;
+export default memo(CodeCopyButton);

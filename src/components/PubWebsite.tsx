@@ -108,9 +108,9 @@ export default function PubWebsite({ initialSection, initialArticle }: PubWebsit
     }
   };
 
-  const handleSectionChange = (sectionId: string) => {
+  const handleSectionChange = React.useCallback((sectionId: string) => {
     setActiveSection(sectionId);
-  };
+  }, []);
 
   return (
     <ThemeProvider>

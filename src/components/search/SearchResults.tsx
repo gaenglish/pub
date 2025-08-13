@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { memo } from 'react';
 import { FileText } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import { SearchResult } from '@/lib/searchUtils';
@@ -120,4 +120,4 @@ const SearchResults: React.FC<SearchResultsProps> = ({ results, isSearching, onR
   );
 };
 
-export default SearchResults;
+export default memo(SearchResults);

@@ -1,7 +1,7 @@
 // components/CodeBlock.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { Play, Copy, Check } from 'lucide-react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { 
@@ -253,4 +253,4 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
   );
 };
 
-export default CodeBlock;
+export default memo(CodeBlock);

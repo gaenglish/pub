@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { memo } from 'react';
 import { useTheme } from '../theme/ThemeContext';
 import ArticleRenderer from '../ArticleRenderer';
 import LoadingState from './LoadingState';
@@ -80,4 +80,4 @@ const ArticleContent: React.FC<ArticleContentProps> = ({
   );
 };
 
-export default ArticleContent;
+export default memo(ArticleContent);

@@ -1,7 +1,7 @@
 // components/ArticleRenderer.tsx
 'use client';
 
-import React from 'react';
+import React, { memo } from 'react';
 import { ChevronRight, ArrowRight } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -450,4 +450,4 @@ const ArticleRenderer: React.FC<ArticleRendererProps> = ({
   );
 };
 
-export default ArticleRenderer;
+export default memo(ArticleRenderer);
